@@ -917,6 +917,15 @@ Dit is het pijnmonitoringmodel uit je plan (Thomeé 1997).` },
 
 **Voel je het in je schouder** in plaats van in je borst, of tintelt je arm? Zet je elleboog dan wat lager.
 
+**Voel je bijna niets?** Probeer dit:
+- **Andere armhoogte.** Elleboog op schouderhoogte (90 graden) is de standaard. Hand hoger, ongeveer 120 graden, rekt het onderste deel van de borst. Elleboog lager, ongeveer 60 graden, rekt het bovenste deel. Eén van de drie voelt vaak duidelijk anders.
+- **Eén arm tegelijk, met draai.** Draai je romp langzaam weg van de arm die tegen de deurpost staat.
+- **Adem uit** en ga bij elke uitademing een klein stukje verder.
+- **Schouder laag.** Laat je schouderblad naar achter en naar beneden zakken, niet naar je oor.
+- **Knijp je buik en billen licht aan**, zodat je onderrug niet hol gaat en de rek in je borst blijft.
+
+Voel je het nog steeds niet? Dan is je borst waarschijnlijk al soepel genoeg. Doe liever de bovenrugoefeningen: een foamroller in een T-vorm met open armen, of banded pull-aparts.
+
 **In het Spaans:** *estiramiento del pectoral en el marco de la puerta*` },
   tenen: { title: 'Tenen spreiden', md: `**Hoe:** sta op blote voeten. Til al je tenen op, zet je kleine teen naar buiten neer en daarna je grote teen naar binnen, zodat je tenen gespreid staan. Druk ze zacht in de grond en houd 5 tellen vast: 2 × 10.
 
