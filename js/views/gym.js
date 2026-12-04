@@ -10,6 +10,25 @@ import { afterRow } from './today.js';
 const UNIT = { reps: 'herh.', sec: 's', m: 'm', min: 'min' };
 const UNIT_LABEL = { reps: 'Herhalingen', sec: 'Seconden', m: 'Meter', min: 'Minuten' };
 const round05 = (x) => Math.round(x * 2) / 2;
+const range = (a, b, st) => { const r = []; for (let x = a; x <= b + 1e-9; x += st) r.push(Math.round(x * 100) / 100); return r; };
+/** Echt beschikbare gewichten per soort materiaal (sportschool Margot). */
+const LADDERS = {
+  db: [...range(1, 10, 1), ...range(12.5, 60, 2.5)],
+  stack: range(2.5, 120, 2.5),
+  kb: [4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40],
+};
+const nextLoad = (gear, kg, step) => {
+  const l = LADDERS[gear];
+  if (!l) return round05(kg + (kg < 10 ? Math.min(step, 1) : step));
+  return l.find((x) => x > kg + 0.01) || kg;
+};
+const lighterLoad = (gear, kg) => {
+  const target = kg * 0.9;
+  const l = LADDERS[gear];
+  if (!l) return round05(target);
+  const lower = l.filter((x) => x <= target + 0.01);
+  return lower.length ? lower[lower.length - 1] : l[0];
+};
 
 function context() {
   const date = state.date;
@@ -94,13 +113,20 @@ function suggestion(e, hist, light, field) {
     if (allTop && calm) return { kg: null, dir: 'up', text: e.measure === 'sec' ? 'Bovenkant gehaald: een zwaardere variant mag' : 'Bovenkant gehaald: maak het iets zwaarder' };
     return { kg: null, text: '' };
   }
-  if (light) { const kg = round05(lastKg * 0.9); return { kg, dir: 'down', text: `Lichte week: ${fmtNum(kg)} kg` }; }
-  if (base.pain === 'r') { const kg = round05(lastKg * 0.9); return { kg, dir: 'down', text: `Vorige keer rood: ${fmtNum(kg)} kg` }; }
-  if (base.after === 'r') { const kg = round05(lastKg * 0.9); return { kg, dir: 'down', text: `Ochtend erna erger: ${fmtNum(kg)} kg` }; }
+  if (light) { const kg = lighterLoad(e.gear, lastKg); return { kg, dir: 'down', text: `Lichte week: ${fmtNum(kg)} kg` }; }
+  if (base.pain === 'r') { const kg = lighterLoad(e.gear, lastKg); return { kg, dir: 'down', text: `Vorige keer rood: ${fmtNum(kg)} kg` }; }
+  if (base.after === 'r') { const kg = lighterLoad(e.gear, lastKg); return { kg, dir: 'down', text: `Ochtend erna erger: ${fmtNum(kg)} kg` }; }
   if (base.after === 'o') return { kg: lastKg, dir: 'same', text: `Zelfde gewicht, ochtend erna oranje: ${fmtNum(lastKg)} kg` };
   if (allTop) {
-    const inc = lastKg < 10 ? Math.min(e.step, 1) : e.step;
-    const kg = round05(lastKg + inc);
+    const kg = nextLoad(e.gear, lastKg, e.step);
+    if (kg === lastKg) return { kg: lastKg, dir: 'same', text: `Zwaarste stand bereikt: ${fmtNum(lastKg)} kg` };
+    const bigJump = (kg - lastKg) / lastKg > 0.15 && e.reps;
+    if (bigJump) {
+      const target = top + 2;
+      const reachedMore = base.sets.length >= Math.max(1, e.sets - (base.light ? 1 : 0)) && base.sets.every((x) => Number(x.r) >= target);
+      if (!reachedMore) return { kg: lastKg, dir: 'same', text: `Sprong naar ${fmtNum(kg)} kg is groot: doe eerst ${target} herhalingen met ${fmtNum(lastKg)} kg` };
+      return { kg, dir: 'up', text: `Probeer ${fmtNum(kg)} kg, begin met ${e.reps[0]} herhalingen` };
+    }
     return { kg, dir: 'up', text: `Probeer ${fmtNum(kg)} kg` };
   }
   return { kg: lastKg, dir: 'same', text: `Zelfde gewicht: ${fmtNum(lastKg)} kg` };
