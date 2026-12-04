@@ -123,7 +123,7 @@ function suggestion(e, hist, light, field) {
   if (allTop) {
     const kg = nextLoad(e.gear, lastKg, e.step);
     if (kg === lastKg) return { kg: lastKg, dir: 'same', text: `Zwaarste stand bereikt: ${fmtNum(lastKg)} kg` };
-    const bigJump = (kg - lastKg) / lastKg > 0.15 && e.reps;
+    const bigJump = e.measure === 'reps' && (kg - lastKg) / lastKg > 0.15 && e.reps;
     if (bigJump) {
       const target = top + 2;
       const reachedMore = base.sets.length >= Math.max(1, e.sets - (base.light ? 1 : 0)) && base.sets.every((x) => Number(x.r) >= target);

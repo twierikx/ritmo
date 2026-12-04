@@ -21,7 +21,7 @@ const phaseOf = (week) => PHASES.find((p) => week >= p.weeks[0] && week <= p.wee
 const EX = {
   rdl: {
     name: 'Roemeense deadlift', es: 'peso muerto rumano', measure: 'reps', load: true, rest: 120, step: 2.5,
-    how: 'Stang dicht langs je benen. Duw je billen naar achteren met licht gebogen knieën tot je de achterkant van je benen voelt. Kom omhoog door je heupen naar voren te duwen. Rug lang, niet hol.',
+    how: 'Stang dicht langs je benen. Duw je billen naar achteren met licht gebogen knieën tot je de achterkant van je benen voelt. Kom omhoog door je heupen naar voren te duwen. Rug lang, niet hol. Knijp bovenin je billen aan. Gebruik straps als je grip eerder opgeeft dan je benen en rug.',
     why: 'Leert de heupscharnier: de beweging waarmee je tilt en vooroverbuigt. Rugstrekkers, billen en hamstrings werken samen.',
     adjust: 'Haal je de bovenkant van de herhalingen, met 2 in de tank en groen of oranje? Neem de volgende keer 2,5 kg meer.',
   },
@@ -92,6 +92,7 @@ const EX = {
     adjust: 'Fris en licht doen. Wordt het slordig, stop dan de set.',
   },
   soren: {
+    gear: 'db',
     name: 'Biering-Sørensen-houding', es: 'isométrico en el banco de hiperextensiones', measure: 'sec', load: true, rest: 60,
     how: 'Op de rugstrekbank, heupen op de rand en voeten vast. Gewicht tegen je borst en houd je bovenlijf horizontaal.',
     why: 'Uithouding van je rugstrekkers. Weinig uithouding voorspelt rugklachten. Dit is ook je test.',
@@ -257,13 +258,13 @@ const SESSIONS = {
   A: {
     title: 'Sportschool A', sub: 'Rugstrekkers en heupscharnier',
     1: [
-      { ex: 'rdl', sets: 3, reps: [8, 10] },
-      { ex: 'backext', sets: 3, reps: [10, 12], kg: '7,5–10 kg', note: 'Bovenin 2 tellen vasthouden' },
-      { ex: 'bss', sets: 3, reps: [10, 10], side: 'per been' },
-      { ex: 'copen1', sets: 3, reps: [30, 45], side: 'per kant', note: 'Of zijplank met je bovenste been omhoog' },
+      { ex: 'rdl', sets: 3, reps: [8, 10], note: 'Straps mee. Knijp bovenin je billen aan' },
+      { ex: 'backext', sets: 3, reps: [10, 12], kg: '10–12,5 kg', note: 'Bovenin 2 tellen vasthouden' },
+      { ex: 'bss', sets: 3, reps: [10, 12], side: 'per been' },
+      { ex: 'copen2', sets: 3, reps: [30, 45], side: 'per kant', note: 'Te zwaar? Terug naar de knie-variant of een zijplank' },
       { ex: 'row', sets: 3, reps: [8, 12] },
       { ex: 'pallof', sets: 3, reps: [10, 10], side: 'per kant' },
-      { ex: 'soren', sets: 2, reps: [45, 60], kg: '5 kg tegen je borst' },
+      { ex: 'soren', sets: 2, reps: [45, 60], kg: '8 kg tegen je borst' },
     ],
     2: [
       { ex: 'trapbar', sets: 4, reps: [6, 8], note: 'Begin met een gewicht dat je 10 keer kunt tillen' },
