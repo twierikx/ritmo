@@ -2,7 +2,7 @@
 import { state, plan, patchDay, patchRun, goDate, emit } from '../store.js';
 import {
   taskStatus, dayScore, weekResult, longDate, addDays, mondayOf, weekDates, DAYS_SHORT, todayStr,
-  parseDate, dayName, parseNum, fmtMin, pathPatch, DONE_STATES,
+  parseDate, dayName, parseNum, fmtMin, fmtNum, pathPatch, DONE_STATES,
 } from '../engine.js';
 import { icon } from '../icons.js';
 import { esc, on, onChange, openSheet, closeSheet, refreshSheet, toast, buzz, beep } from '../ui.js';
@@ -324,11 +324,13 @@ function dayFoot(date, p) {
         ${Array.from({ length: 11 }, (_, i) => `<button class="scale-btn z-${zone(i)} ${pain === i ? 'is-on' : ''}" data-action="day-pain" data-v="${i}" aria-pressed="${pain === i}">${i}</button>`).join('')}
       </div>
     </div>
+    ${(doc.socials || []).map((x, i) => `<p class="note">${icon('music', 'icon-xs')} Social: ${fmtNum(x.h)} uur${x.c ? `, rug ${x.c === 'g' ? 'goed' : x.c === 'o' ? 'zeurde' : 'deed pijn'}` : ''}${x.note ? `. ${esc(x.note)}` : ''} <button class="btn btn-s btn-quiet" data-action="social-del" data-i="${i}" aria-label="Social verwijderen">${icon('x', 'icon-xs')}</button></p>`).join('')}
     ${doc.note ? `<p class="note">${icon('note', 'icon-xs')} ${esc(doc.note)}</p>` : ''}
     ${doc.missed ? `<p class="note is-missed">Gemist: ${esc(doc.missed.reason || '')}</p>` : ''}
     <div class="dayactions">
       ${inFlare || !inSchedule ? '' : `<button class="btn btn-s btn-quiet" data-action="flare-start">${icon('flame', 'icon-s')} Opvlamming</button>`}
       ${inSchedule || doc.missed ? `<button class="btn btn-s btn-quiet" data-action="day-missed">${icon('x', 'icon-s')} ${doc.missed ? 'Toch niet gemist' : 'Dag gemist'}</button>` : ''}
+      <button class="btn btn-s btn-quiet" data-action="social-add">${icon('music', 'icon-s')} Social erbij</button>
       <button class="btn btn-s btn-quiet" data-action="day-note">${icon('note', 'icon-s')} Notitie</button>
     </div>
   </section>`;
@@ -530,6 +532,40 @@ on('walk-add-save', () => {
   patchDay(state.date, { walks: [...(doc.walks || []), v] });
   closeSheet();
   toast('Wandeling toegevoegd');
+});
+
+let socialC = null;
+on('social-add', () => {
+  socialC = null;
+  openSheet({
+    title: 'Social erbij',
+    render: () => `<p class="lead">Naar een dansavond of social geweest? Dan zie je later hoe je rug daarop reageert.</p>
+      <div class="field-row"><label for="sochours">Gedanst</label><input id="sochours" class="input num" type="number" inputmode="decimal" min="0.5" step="0.5" value="3"><span class="unit">uur</span></div>
+      <p class="hint">Hoe voelde je rug erna?</p>
+      <div class="seg" role="group" aria-label="Rug na de social">
+        <button data-action="social-c" data-c="g">Goed</button>
+        <button data-action="social-c" data-c="o">Zeurde</button>
+        <button data-action="social-c" data-c="r">Pijn</button>
+      </div>
+      <textarea id="socnote" class="textarea" rows="2" placeholder="Notitie (optioneel), bijvoorbeeld hoe lang je stond"></textarea>`,
+    footer: () => '<button class="btn btn-primary btn-block" data-action="social-save">Toevoegen</button>',
+  });
+});
+on('social-c', (el) => {
+  socialC = socialC === el.dataset.c ? null : el.dataset.c;
+  el.parentNode.querySelectorAll('button').forEach((b) => b.classList.toggle('is-on', b.dataset.c === socialC));
+});
+on('social-save', () => {
+  const h = parseNum(document.getElementById('sochours').value) || 3;
+  const note = document.getElementById('socnote').value.trim() || null;
+  const doc = state.days[state.date] || {};
+  patchDay(state.date, { socials: [...(doc.socials || []), { h, c: socialC, note }] });
+  closeSheet();
+  toast('Social toegevoegd');
+});
+on('social-del', (el) => {
+  const doc = state.days[state.date] || {};
+  patchDay(state.date, { socials: (doc.socials || []).filter((_, i) => i !== Number(el.dataset.i)) });
 });
 
 on('day-pain', (el) => {

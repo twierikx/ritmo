@@ -56,7 +56,7 @@ const EX = {
     adjust: 'Lukt 30 s niet? Ga terug naar je knie op de bank en bouw opnieuw op.',
   },
   sideRow: {
-    name: 'Zijplank met kabelroeien', gear: 'stack', es: 'plancha lateral con remo en polea', measure: 'reps', load: true, rest: 45, step: 1,
+    name: 'Zijplank met kabelroeien', gear: 'cable', es: 'plancha lateral con remo en polea', measure: 'reps', load: true, rest: 45, step: 1,
     how: 'Zijplank op je onderarm naast een kabel. Trek met je vrije hand de kabel naar je toe zonder te draaien. Alternatief: Copenhagen-plank waarin je je heup rustig laat zakken en weer optilt.',
     why: 'Je zijkant houdt stand terwijl je armen of heupen bewegen, zoals bij leiden en draaien in het dansen.',
     adjust: 'Begin licht. Zakt je heup weg, kies dan de rustigere variant.',
@@ -68,19 +68,19 @@ const EX = {
     adjust: 'Bovenkant gehaald met 2 in de tank? Een stap zwaarder.',
   },
   row1: {
-    name: 'Eenarmig kabelroeien staand', gear: 'stack', es: 'remo a una mano en polea, de pie', measure: 'reps', load: true, rest: 60, step: 2.5,
+    name: 'Eenarmig kabelroeien staand', gear: 'cable', es: 'remo a una mano en polea, de pie', measure: 'reps', load: true, rest: 60, step: 2.5,
     how: 'Sta in spreidstand naast de kabel en trek met één arm. Je romp draait niet mee.',
     why: 'Trekken en draaien tegenhouden tegelijk: je romp blijft stil terwijl je arm werkt.',
     adjust: 'Draai je mee, neem dan minder gewicht.',
   },
   pallof: {
-    name: 'Pallof press staand', gear: 'stack', es: 'press Pallof', measure: 'reps', load: true, rest: 45, step: 2.5,
+    name: 'Pallof press staand', gear: 'cable', es: 'press Pallof', measure: 'reps', load: true, rest: 45, step: 2.5,
     how: 'Sta zijwaarts naast de kabel, handen tegen je borst. Duw recht naar voren, houd 2 tellen vast en kom terug. Niet meedraaien en gewoon doorademen.',
     why: 'Leert je romp draaien tegenhouden zonder alles vast te zetten.',
     adjust: 'Te makkelijk? Een stap verder van de kabel af, of een stap zwaarder.',
   },
   pallofK: {
-    name: 'Pallof press halfknielend', gear: 'stack', es: 'press Pallof', measure: 'reps', load: true, rest: 45, step: 2.5,
+    name: 'Pallof press halfknielend', gear: 'cable', es: 'press Pallof', measure: 'reps', load: true, rest: 45, step: 2.5,
     how: 'Op één knie, de knie aan de kabelkant omlaag. Duw recht naar voren en houd 2 tellen vast.',
     why: 'Zonder steun van je benen doet je romp meer werk.',
     adjust: 'Wiebel je, zet je knieën dan iets breder.',
@@ -110,13 +110,13 @@ const EX = {
     adjust: '3 × 12 makkelijk? Zwaardere enkelgewichten.',
   },
   kickback: {
-    name: 'Heupextensie aan de kabel (kickback)', gear: 'stack', es: 'patada de glúteo en polea', measure: 'reps', load: true, rest: 60, step: 1,
+    name: 'Heupextensie aan de kabel (kickback)', gear: 'cable', es: 'patada de glúteo en polea', measure: 'reps', load: true, rest: 60, step: 1,
     how: 'Kabel laag, enkelband om je enkel. Sta met je gezicht naar het station en houd je vast. Til je gestrekte been naar achteren, zonder je onderrug hol te maken of je bovenlijf naar voren te kantelen. Knijp bovenin je bil samen en laat rustig terugkomen. Geen kabel? Op je buik op een bank met een lichte dumbbell tussen je voeten, of met een bandlus om je enkels.',
     why: 'Traint je bilspieren vanaf de achterkant, met weinig druk op je rug.',
     adjust: '3 × 12 per been makkelijk? Een stap zwaarder.',
   },
   lowerback: {
-    name: 'Lowerbackmachine', gear: 'stack', es: 'máquina de lumbares', measure: 'reps', load: true, rest: 120, step: 2.5,
+    name: 'Lowerbackmachine', es: 'máquina de lumbares', measure: 'reps', load: true, rest: 120, step: 2.5,
     how: 'Stel de machine zo in dat je heupen vast zitten en alleen je rug beweegt. Rustig buigen en strekken, tot bijna falen.',
     why: 'Gerichte training van je lage rugstrekkers. Eén keer per week tot bijna falen lijkt al genoeg.',
     adjust: 'Geen machine? Neem de 45-gradenbank. Haal je 12 herhalingen, dan een stap zwaarder.',
@@ -152,7 +152,7 @@ const EX = {
     adjust: 'Te zwaar? Kies een lagere verhoging.',
   },
   abdCable: {
-    name: 'Heupabductie aan de kabel', gear: 'stack', es: 'abducción de cadera en polea', measure: 'reps', load: true, rest: 45, step: 1,
+    name: 'Heupabductie aan de kabel', gear: 'cable', es: 'abducción de cadera en polea', measure: 'reps', load: true, rest: 45, step: 1,
     how: 'Kabel aan je enkel. Breng je been zijwaarts en iets naar achteren, zonder je romp te kantelen. Rustig terug. Een machine mag ook.',
     why: 'Je middelste bilspier is vaak zwakker aan de pijnlijke kant. Daarom begin je rechts.',
     adjust: 'Bovenkant gehaald? Een stap zwaarder.',
@@ -202,7 +202,7 @@ const EX = {
     adjust: 'Bovenkant gehaald? 1 tot 2,5 kg erbij.',
   },
   chop: {
-    name: 'Kabel-chop en -lift', gear: 'stack', es: 'leñador en polea', measure: 'reps', load: true, rest: 45, step: 2.5,
+    name: 'Kabel-chop en -lift', gear: 'cable', es: 'leñador en polea', measure: 'reps', load: true, rest: 45, step: 2.5,
     how: 'Diagonaal van hoog naar laag (chop) en van laag naar hoog (lift). De beweging komt uit je heupen en bovenrug, je onderrug blijft rustig.',
     why: 'Gecontroleerd leren draaien, als opbouw naar dansen en padel.',
     adjust: 'Fase 1 licht, fase 2 zwaarder.',

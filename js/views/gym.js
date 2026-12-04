@@ -14,7 +14,10 @@ const range = (a, b, st) => { const r = []; for (let x = a; x <= b + 1e-9; x += 
 /** Echt beschikbare gewichten per soort materiaal (sportschool Margot). */
 const LADDERS = {
   db: [...range(1, 10, 1), ...range(12.5, 60, 2.5)],
-  stack: range(2.5, 120, 2.5),
+  // Zware stapels (rij- en lat pulldown-machine): platen van 10 lb
+  stack: [5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54, 59, 64, 68, 73, 77, 82, 86],
+  // Losse kabels: platen van 5 lb
+  cable: range(0, 14, 1).map((n) => Math.round((2.5 + 5 * n) * 0.45359 * 10) / 10),
   kb: [4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40],
 };
 const nextLoad = (gear, kg, step) => {
