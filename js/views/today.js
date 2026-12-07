@@ -191,7 +191,7 @@ function taskBody(task, date, s) {
         const on = !!(t.items && t.items[it.id]);
         return `<div class="item ${on ? 'is-done' : ''}">
           <button class="item-check" data-action="item-toggle" data-task="${task.id}" data-item="${it.id}" aria-pressed="${on}" aria-label="${esc(it.name)}">${icon('check')}</button>
-          <div class="item-txt"><p class="item-name">${esc(it.name)}${it.optional ? ' <span class="opt">als het nodig is</span>' : ''}</p><p class="item-target">${esc(it.target)}</p></div>
+          <div class="item-txt"><p class="item-name">${esc(it.name)}${it.optional ? ` <span class="opt">${esc(it.optLabel || 'als het nodig is')}</span>` : ''}</p><p class="item-target">${esc(it.target)}</p></div>
           ${it.timer ? `<button class="iconbtn" data-action="item-timer" data-task="${task.id}" data-item="${it.id}" aria-label="Timer voor ${esc(it.name)}">${icon('timer')}</button>` : ''}
           ${it.info ? `<button class="iconbtn" data-action="info" data-key="${it.info}" aria-label="Uitleg bij ${esc(it.name)}">${icon('info')}</button>` : ''}
         </div>`;

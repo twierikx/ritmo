@@ -215,13 +215,13 @@ const EX = {
     adjust: 'Begin met de lege stang.',
   },
   suitcase: {
-    name: 'Suitcase carry', gear: 'kb', es: 'paseo de maleta', measure: 'm', load: true, rest: 60, step: 4,
-    how: 'Een zware kettlebell in één hand. Loop rechtop zonder scheef te hangen en adem rustig.',
+    name: 'Suitcase carry', gear: 'kb', es: 'paseo de maleta', measure: 'sec', load: true, rest: 60, step: 4,
+    how: 'Een zware kettlebell in één hand. Loop rechtop zonder scheef te hangen, of marcheer op de plek als er geen ruimte is. Vul de tijd in seconden in. Adem rustig.',
     why: 'Je zijkant houdt je recht, zoals met een rugzak of boodschappen.',
     adjust: 'Loop je kaarsrecht en rustig? Dan mag het zwaarder.',
   },
   farmer: {
-    name: 'Farmer carry', gear: 'db', es: 'paseo del granjero', measure: 'm', load: true, rest: 60, step: 4,
+    name: 'Farmer carry', gear: 'db', es: 'paseo del granjero', measure: 'sec', load: true, rest: 60, step: 4,
     how: 'Een zwaar gewicht in elke hand. Rechtop lopen, schouders laag.',
     why: 'Dragen, voor lange dagtochten met een rugzak.',
     adjust: 'Zwaarder als je rustig en recht blijft lopen.',
@@ -293,9 +293,8 @@ const SESSIONS = {
       { ex: 'stepup', sets: 3, reps: [8, 8], side: 'per been' },
       { ex: 'abdCable', sets: 2, reps: [10, 12], side: 'per kant', note: 'Rechts 1 set extra. Houd de enkelband om voor de volgende oefening' },
       { ex: 'kickback', sets: 2, reps: [12, 12], side: 'per been', note: 'Met dezelfde enkelband als de heupabductie' },
-      { ex: 'latpull', sets: 3, reps: [6, 10], note: 'Wissel af met de push-ups' },
-      { ex: 'pushup', sets: 3, reps: [8, 12], note: 'Wissel af met de lat pulldown of pull-ups' },
-      { ex: 'suitcase', sets: 2, reps: [20, 30], side: 'per kant', note: 'Zware kettlebell' },
+      { ex: 'latpull', sets: 3, reps: [6, 10] },
+      { ex: 'suitcase', sets: 2, reps: [30, 45], side: 'per kant', note: 'Zware kettlebell, marcheren op de plek mag' },
       { ex: 'chop', sets: 2, reps: [8, 8], side: 'per kant', note: 'Licht. Alleen van hoog naar laag is genoeg', opt: true },
     ],
     2: [
@@ -305,7 +304,7 @@ const SESSIONS = {
       { ex: 'abdCable', sets: 2, reps: [8, 10], side: 'per kant' },
       { ex: 'pullup', sets: 3, reps: null, repsText: '2 voor je max', variant: 'pull', note: 'Wissel af met de overhead press' },
       { ex: 'ohpK', sets: 3, reps: [8, 8] },
-      { ex: 'suitcase', sets: 2, reps: [20, 30], side: 'per kant', note: 'Zwaarder' },
+      { ex: 'suitcase', sets: 2, reps: [30, 45], side: 'per kant', note: 'Zwaarder' },
       { ex: 'chop', sets: 2, reps: [8, 8], side: 'per kant', note: 'Zwaarder dan in fase 1', opt: true },
     ],
     3: [
@@ -315,7 +314,7 @@ const SESSIONS = {
       { ex: 'stepdown', sets: 2, reps: [8, 8], side: 'per been', note: '4 tellen omlaag' },
       { ex: 'pullup', sets: 3, reps: null, repsText: 'met gewicht', variant: 'weighted', note: 'Wissel af met de overhead press' },
       { ex: 'ohp', sets: 3, reps: [6, 8] },
-      { ex: 'farmer', sets: 2, reps: [20, 30] },
+      { ex: 'farmer', sets: 2, reps: [30, 45], note: 'Geen ruimte? Marcheer op de plek' },
       { ex: 'landmine', sets: 2, reps: [8, 8], side: 'per kant', opt: true },
       { ex: 'airplane', sets: 2, reps: [5, 5], side: 'per kant', note: 'Lichte dumbbell', opt: true },
     ],
@@ -450,6 +449,8 @@ function homeItems(phase, week = 1) {
     { id: 'eenbeen', name: 'Op één been staan', target: `2 × 30 s per been, ${balance}`, info: 'eenbeen',
       timer: { segments: sideSegments({ rounds: 4, sec: 30 }) },
       cue: 'Op blote voeten, knie zacht. Voetboog actief en je enkel recht boven je voet: niet naar binnen laten zakken.' },
+    { id: 'pushup', name: 'Push-ups', target: '2 × 8–12, op een verhoging', optional: true, optLabel: 'mag extra', info: 'pushupHome',
+      cue: 'Handen op een stevige verhoging (bank, tafel, trap). Lichaam in één lijn, ellebogen schuin langs je lijf. Lager is zwaarder.' },
     { id: 'h6', name: 'Tennisbal onder je bil', target: '60–90 s, als hij vastzit', optional: true, info: 'h6',
       timer: { sec: 90, label: 'Tennisbal' }, cue: 'Bal onder de bil die vastzit, rustig rollen.' },
   ];
@@ -631,7 +632,7 @@ function buildDay(ctx) {
     banners.push({ kind: 'flare', title: `Opvlamming, dag ${flare.day}`, text: 'Blijf bewegen, maar zet de belasting een paar dagen terug. Vermijd lang stilstaan.' });
     tasks.push({ id: 'fwalk', kind: 'counter', title: 'Kort en stevig wandelen', sub: '3 tot 4 keer 10 tot 20 min', count: 4, min: 3, required: true, icon: ICON.walk, info: 'flare' });
     tasks.push({ id: 'fbreath', kind: 'counter', title: '90/90-ademhaling', sub: '2 tot 3 keer 5 min', count: 3, min: 2, required: true, icon: ICON.breath, info: 'h1', timer: { sec: 300, label: '90/90-ademhaling' } });
-    if (dow === 1 || dow === 4) {
+    if (dow === 1 || dow === 5) {
       const s = dow === 1 ? 'B' : 'A';
       tasks.push({ id: 'gym', kind: 'gym', session: s, flare: true, title: `Sportschool ${s}, flareversie`, sub: 'Zijplank, bird dog, hip thrust en korte houdingen', required: true, icon: ICON.gym, info: 'flare' });
     }
@@ -646,7 +647,7 @@ function buildDay(ctx) {
     banners.push({ kind: 'recovery', title: 'Herstel na je opvlamming', text: `Tot en met dag 7 doe je het niveau van week ${week}. Daarna ga je verder met het schema.` });
   }
   if (light && dow === 1) {
-    banners.push({ kind: 'light', title: moment ? 'Lichte week en testweek' : 'Lichte week', text: 'In de sportschool 1 set minder en ongeveer 10% minder gewicht. Donderdag test je in de sportschool, zaterdag thuis.' });
+    banners.push({ kind: 'light', title: moment ? 'Lichte week en testweek' : 'Lichte week', text: 'In de sportschool 1 set minder en ongeveer 10% minder gewicht. Vrijdag test je in de sportschool, zaterdag thuis.' });
   }
   if ((realWeek === 5 || realWeek === 9) && dow === 1 && !flare) {
     banners.push({ kind: 'phase', title: `Fase ${phase.id}: ${phase.name.toLowerCase()}`, text: `${phase.focus}. ${phase.effort}` });
@@ -697,18 +698,18 @@ function buildDay(ctx) {
       tasks.push(standTask(Math.max(1, st.blocks - 1), false));
       break;
     }
-    case 4: {
+    case 4:
+      tasks.push(walkTask('walk', true, hikeDow === 7));
+      tasks.push(homeTask(phase.id, restDow, week));
+      tasks.push(standTask(st.blocks, false));
+      break;
+    case 5: {
       const s = session('A', week, { light });
       tasks.push({ id: 'gym', kind: 'gym', session: 'A', title: 'Sportschool A', sub: `${s.sub}, 60 min`, required: true, icon: ICON.gym, info: 'gymA', light });
       if (moment) tasks.push(testTask(moment, 'gym', true));
       tasks.push(standTask(st.blocks, false));
       break;
     }
-    case 5:
-      tasks.push(walkTask('walk', true, hikeDow === 7));
-      tasks.push(homeTask(phase.id, restDow, week));
-      tasks.push(standTask(st.blocks, false));
-      break;
     default: {
       if (dow === hikeDow) {
         const target = longTarget(week, longDelay(date, api));
@@ -732,7 +733,7 @@ function buildDay(ctx) {
 function homeTask(phaseId, restDow, week) {
   const items = homeItems(phaseId, week);
   const n = items.filter((i) => !i.optional).length;
-  return { id: 'home', kind: 'list', items, unit: 'oefeningen', flexDows: [5, restDow], open: 'home',
+  return { id: 'home', kind: 'list', items, unit: 'oefeningen', flexDows: [4, restDow], open: 'home',
     title: 'Thuisroutine', sub: `${n} oefeningen, 20 min`, required: true, icon: ICON.home, info: 'home' };
 }
 
@@ -816,7 +817,7 @@ Je heupen, je zijkant en je rugstrekkers train je al in training A en B, en vlak
 
 **Extra:** doe tijdens een staanblok aan je bureau af en toe een korte voet of spreid je tenen. Zo oefen je ze vaker dan 2 keer per week.
 
-**Wanneer:** op vrijdag en op de weekenddag zonder lange wandeling. Lukt dat niet, doe hem dan op een andere dag van dezelfde week: dan telt hij ook mee.` },
+**Wanneer:** op donderdag en op de weekenddag zonder lange wandeling. Lukt dat niet, doe hem dan op een andere dag van dezelfde week: dan telt hij ook mee.` },
   dance: { title: 'Je dansavond', md: `**Voor de les:** de warming-up van 6 minuten, en daarna 2 rondes heupabductie per kant tot je bil brandt. Mensen die van lang staan rugpijn kregen, hadden minder pijn als ze eerst zo'n vermoeiende heupoefening deden.
 
 **Tijdens de uitleg:**
@@ -928,6 +929,13 @@ Dit is het pijnmonitoringmodel uit je plan (Thomeé 1997).` },
 Voel je het nog steeds niet? Dan is je borst waarschijnlijk al soepel genoeg. Doe liever de bovenrugoefeningen: een foamroller in een T-vorm met open armen, of banded pull-aparts.
 
 **In het Spaans:** *estiramiento del pectoral en el marco de la puerta*` },
+  pushupHome: { title: 'Push-ups thuis', md: `**Hoe:** handen op een stevige verhoging, zoals een tafelrand, bank of trap. Houd je lichaam in één lijn van hoofd tot hiel, knijp je buik en billen licht aan en laat je ellebogen schuin langs je lichaam zakken. Duw weer omhoog: 2 × 8 tot 12.
+
+**Zwaarder maken:** zet je handen lager, stap voor stap richting de vloer. De sportschool-app hield dit bij in cm, hier hoef je niets in te vullen.
+
+**Waarom:** de borst en triceps trainen zonder gewicht en zonder naar de sportschool te hoeven. Training B bevat nu alleen trekken, dus dit houdt het evenwichtig.
+
+**In het Spaans:** *flexiones*` },
   tenen: { title: 'Tenen spreiden', md: `**Hoe:** sta op blote voeten. Til al je tenen op, zet je kleine teen naar buiten neer en daarna je grote teen naar binnen, zodat je tenen gespreid staan. Druk ze zacht in de grond en houd 5 tellen vast: 2 × 10.
 
 **Waarom:** traint de spier aan de binnenkant van je voet, die je voetboog en je grote teen op hun plek houdt. Staand werkt die spier harder dan zittend.
