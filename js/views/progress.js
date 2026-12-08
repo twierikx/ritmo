@@ -58,7 +58,7 @@ function month() {
   const start = mondayOf(first);
   const today = todayStr();
   const cells = [];
-  let totals = { req: 0, done: 0, gym: 0, gymPlan: 0, walk: 0, stand: 0, pains: [] };
+  let totals = { req: 0, done: 0, gym: 0, gymPlan: 0, gymExtra: 0, walk: 0, stand: 0, pains: [] };
   for (let i = 0; i < 42; i++) {
     const d = addDays(start, i);
     if (i >= 35 && d.slice(0, 7) !== ym) break;
@@ -71,7 +71,10 @@ function month() {
       // Today still counts as in progress: only what is already done counts.
       totals.req += d === today ? sc.done : sc.total; totals.done += sc.done;
       for (const t of sc.plan.tasks) {
-        if (t.kind === 'gym') { totals.gymPlan++; if (DONE_STATES.has(taskStatus(t, d, days, run).s)) totals.gym++; }
+        if (t.kind !== 'gym') continue;
+        const gymDone = DONE_STATES.has(taskStatus(t, d, days, run).s);
+        // Optional sessions (training C) don't count against you: they show up as extra.
+        if (t.required) { totals.gymPlan++; if (gymDone) totals.gym++; } else if (gymDone) totals.gymExtra++;
       }
       for (const id of ['walk', 'walk2', 'long']) if (doc.tasks && doc.tasks[id] && doc.tasks[id].min > 0) totals.walk += doc.tasks[id].min;
       totals.walk += (doc.walks || []).reduce((a, b) => a + b, 0);
@@ -107,7 +110,7 @@ function month() {
     </div>
     <div class="stats">
       <div class="stat"><p class="stat-v">${pct == null ? '–' : `${pct}%`}</p><p class="stat-l">van je taken gedaan</p></div>
-      <div class="stat"><p class="stat-v">${totals.gym}<span class="stat-of"> / ${totals.gymPlan}</span></p><p class="stat-l">keer sportschool</p></div>
+      <div class="stat"><p class="stat-v">${totals.gym}<span class="stat-of"> / ${totals.gymPlan}</span></p><p class="stat-l">keer sportschool${totals.gymExtra ? `, plus ${totals.gymExtra} keer C` : ''}</p></div>
       <div class="stat"><p class="stat-v">${totals.walk ? dur(totals.walk) : '–'}</p><p class="stat-l">gewandeld</p></div>
       <div class="stat"><p class="stat-v">${totals.stand ? dur(totals.stand) : '–'}</p><p class="stat-l">gestaan in blokken</p></div>
       <div class="stat"><p class="stat-v">${avgPain == null ? '–' : avgPain.toFixed(1).replace('.', ',')}</p><p class="stat-l">gemiddelde pijn (0–10)</p></div>

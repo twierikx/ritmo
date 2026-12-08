@@ -68,8 +68,17 @@ const cleanSet = (x) => ({ kg: x.kg ?? null, r: x.r ?? null, ok: !!x.ok, ...(x.h
 const nums = (sets, k) => sets.filter((s) => s[k] != null && s[k] !== '').map((s) => Number(s[k])).filter((n) => Number.isFinite(n));
 
 /** Which variant of an exercise is chosen: the one saved in the log, else the one the schedule names. */
-function variantOf(e, log) {
-  return e.variants ? ((log && log.v) || e.variant || e.variants[0].id) : null;
+/**
+ * The step chosen for this exercise: today's choice, else the step of the last log,
+ * unless the session of this phase starts at a later step (variants run from easy to hard).
+ */
+function variantOf(e, log, hist = []) {
+  if (!e.variants) return null;
+  if (log && log.v) return log.v;
+  const def = e.variant || e.variants[0].id;
+  const lastV = (hist.find((h) => h.v) || {}).v;
+  const idx = (id) => e.variants.findIndex((x) => x.id === id);
+  return lastV && idx(lastV) >= idx(def) ? lastV : def;
 }
 /** What a set asks for next to the repetitions: kilos, the height of your hands, or a band. */
 function fieldOf(e, v) {
@@ -90,11 +99,14 @@ function suggestion(e, hist, light, field) {
   if (field === 'height') {
     const hs = nums(base.sets, 'h');
     if (!hs.length) return { text: '' };
-    const lastH = Math.min(...hs);
+    // Hands on a bench: lower is harder. Feet on a box (pike push-ups): higher is harder.
+    const up = e.heightDir === 'up';
+    const lastH = up ? Math.max(...hs) : Math.min(...hs);
     if (light) return { h: lastH, dir: 'same', text: `Lichte week: ${lastH} cm` };
-    if (worse) { const h = lastH + 10; return { h, dir: 'down', text: `${red}: ${h} cm` }; }
+    if (worse) { const h = up ? Math.max(0, lastH - 10) : lastH + 10; return { h, dir: 'down', text: `${red}: ${h} cm` }; }
     if (base.after === 'o') return { h: lastH, dir: 'same', text: `Zelfde hoogte, ochtend erna oranje: ${lastH} cm` };
     if (allTop && calm) {
+      if (up) return { h: lastH + 10, dir: 'up', text: `Probeer je voeten op ${lastH + 10} cm, of dichter bij je handen` };
       if (lastH <= 0) return { h: 0, dir: 'up', text: 'Bovenkant gehaald op de vloer: voeten hoger' };
       const h = Math.max(0, lastH - 10);
       return { h, dir: 'up', text: `Probeer ${h} cm` };
@@ -113,7 +125,7 @@ function suggestion(e, hist, light, field) {
   const kgs = base.sets.map((s) => Number(s.kg)).filter((n) => n > 0);
   const lastKg = kgs.length ? Math.max(...kgs) : null;
   if (!e.load || lastKg == null) {
-    if (allTop && calm) return { kg: null, dir: 'up', text: e.measure === 'sec' ? 'Bovenkant gehaald: een zwaardere variant mag' : 'Bovenkant gehaald: maak het iets zwaarder' };
+    if (allTop && calm) return { kg: null, dir: 'up', text: e.upText || (e.measure === 'sec' ? 'Bovenkant gehaald: een zwaardere variant mag' : 'Bovenkant gehaald: maak het iets zwaarder') };
     return { kg: null, text: '' };
   }
   if (light) { const kg = lighterLoad(e.gear, lastKg); return { kg, dir: 'down', text: `Lichte week: ${fmtNum(kg)} kg` }; }
@@ -151,7 +163,7 @@ export function renderGym() {
       ${tabs(letter)}
       <h1>${esc(session.title)}</h1>
       <p class="gym-sub">${esc(session.sub)}</p>
-      <p class="effort"><span class="phase-pill ${ph.cls}">Week ${c.week}, fase ${ph.id}</span> ${esc(flare ? 'Rustig aan tijdens je opvlamming. Sla de zware deadlift over.' : ph.effort)}</p>
+      <p class="effort"><span class="phase-pill ${ph.cls}">Week ${c.week}, fase ${ph.id}</span> ${esc(flare ? 'Rustig aan tijdens je opvlamming. Sla de zware deadlift over.' : session.effort || ph.effort)}</p>
       ${light ? '<p class="banner b-light"><span class="banner-title">Lichte week</span> 1 set minder en ongeveer 10% minder gewicht.</p>' : ''}
       ${c.otherLogged ? `<p class="hint">Je hebt ${rel} al training ${c.otherLogged} gelogd. Die zie je onder Training ${c.otherLogged}.</p>` : ''}
       <p class="logdate">Logboek voor ${esc(rel)}${date !== today ? ' <button class="linkbtn" data-action="go-today-gym">naar vandaag</button>' : ''}</p>
@@ -182,7 +194,7 @@ function valueField(field, e, i, s, sug) {
     return `<label class="setfield"><input class="input num" type="number" inputmode="decimal" step="0.5" min="0" value="${s.kg ?? ''}" placeholder="${sug.kg != null ? fmtNum(sug.kg).replace(',', '.') : ''}" ${at} data-k="kg" aria-label="Gewicht, set ${i + 1}"><span class="unit">kg</span></label><span class="times" aria-hidden="true">×</span>`;
   }
   if (field === 'height') {
-    return `<label class="setfield"><input class="input num" type="number" inputmode="numeric" step="1" min="0" value="${s.h ?? ''}" placeholder="${sug.h != null ? sug.h : ''}" ${at} data-k="h" aria-label="Hoogte van je handen in cm, set ${i + 1}"><span class="unit">cm</span></label><span class="times" aria-hidden="true">×</span>`;
+    return `<label class="setfield"><input class="input num" type="number" inputmode="numeric" step="1" min="0" value="${s.h ?? ''}" placeholder="${sug.h != null ? sug.h : ''}" ${at} data-k="h" aria-label="Hoogte van je ${e.heightOf || 'handen'} in cm, set ${i + 1}"><span class="unit">cm</span></label><span class="times" aria-hidden="true">×</span>`;
   }
   if (field === 'band') {
     const cur = s.b || '';
@@ -195,9 +207,9 @@ function exCard(e, idx, c) {
   const log = (c.g && c.g.ex && c.g.ex[e.id]) || {};
   const sets = log.sets || [];
   const rows = Math.max(e.sets, sets.length);
-  const v = variantOf(e, log);
-  const field = fieldOf(e, v);
   const hist0 = exerciseHistory(e.id, c.date);
+  const v = variantOf(e, log, hist0);
+  const field = fieldOf(e, v);
   const hist = e.variants ? hist0.filter((h) => (h.v || legacyVariant(e)) === v) : hist0;
   const sug = suggestion(e, hist, c.light, field);
   const last = hist[0];
@@ -227,7 +239,7 @@ function exCard(e, idx, c) {
       <button class="iconbtn" data-action="info" data-key="ex:${e.id}" aria-label="Uitleg bij ${esc(e.name)}">${icon('info')}</button>
     </header>
     ${e.variants ? `<div class="ex-variant"><div class="seg seg-s" role="group" aria-label="Kies wat je doet">${e.variants.map((x) => `<button class="${x.id === v ? 'is-on' : ''}" data-action="ex-variant" data-ex="${e.id}" data-v="${x.id}" aria-pressed="${x.id === v}">${esc(x.label)}</button>`).join('')}</div></div>` : ''}
-    ${last || sug.text ? `<p class="ex-last">${last ? `Vorige keer: ${esc(setsSummary(last.sets, e.measure))}` : ''}${sug.text ? ` <span class="sugg ${sug.dir ? `d-${sug.dir}` : ''}">${esc(sug.text)}</span>` : ''}</p>` : ''}
+    ${last || sug.text ? `<p class="ex-last">${last ? `Vorige keer: ${esc(setsSummary(last.sets, e.measure, e))}` : ''}${sug.text ? ` <span class="sugg ${sug.dir ? `d-${sug.dir}` : ''}">${esc(sug.text)}</span>` : ''}</p>` : ''}
     <div class="sets">${setRows}</div>
     <div class="ex-foot">
       <button class="chip" data-action="set-add" data-ex="${e.id}">${icon('plus', 'icon-xs')} Set</button>
@@ -243,8 +255,9 @@ function exCard(e, idx, c) {
 
 function tabs(active) {
   const b = (key, label, action, extra) => `<button class="${key === active ? 'is-on' : ''}" data-action="${action}" ${extra} aria-pressed="${key === active}">${label}</button>`;
+  const t = (L) => b(L, `<span class="seg-long">Training </span>${L}`, 'gym-session', `data-s="${L}" aria-label="Training ${L}"`);
   return `<div class="seg seg-lg" role="group" aria-label="Kies training">
-    ${b('A', 'Training A', 'gym-session', 'data-s="A"')}${b('B', 'Training B', 'gym-session', 'data-s="B"')}${b('home', 'Thuis', 'gym-home', '')}
+    ${t('A')}${t('B')}${t('C')}${b('home', 'Thuis', 'gym-home', '')}
   </div>`;
 }
 
@@ -280,7 +293,7 @@ function renderHome() {
         <span class="ex-n">${i + 1}</span>
         <div class="ex-title">
           <h3>${esc(it.name)}</h3>
-          ${it.optional ? '<p class="opt-line">Als het nodig is</p>' : ''}
+          ${it.optional ? `<p class="opt-line">${esc(it.optLabel ? it.optLabel[0].toUpperCase() + it.optLabel.slice(1) : 'Als het nodig is')}</p>` : ''}
           <p class="ex-target">${esc(it.target)}</p>
           ${it.cue ? `<p class="ex-cue">${esc(it.cue)}</p>` : ''}
         </div>
@@ -354,7 +367,11 @@ function base(c) {
   return { s: c.letter, flare: c.flare, light: c.light, week: c.week };
 }
 function saveSets(c, exId, sets) {
-  patchDay(c.date, { gym: { ...base(c), ex: { [exId]: { sets } } } });
+  // Keep the step with the sets, so the log stays with the right step even if it was never tapped.
+  const e = exOf(c, exId);
+  const log = (c.g && c.g.ex && c.g.ex[exId]) || {};
+  const v = e && e.variants && !log.v ? variantOf(e, log, exerciseHistory(exId, c.date)) : null;
+  patchDay(c.date, { gym: { ...base(c), ex: { [exId]: { sets, ...(v ? { v } : {}) } } } });
 }
 const exOf = (c, id) => c.session.exercises.find((e) => e.id === id);
 const setsOf = (c, id) => [...(((c.g && c.g.ex && c.g.ex[id]) || {}).sets || [])].map((s) => (s ? { ...s } : {}));

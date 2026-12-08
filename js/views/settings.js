@@ -182,7 +182,7 @@ on('export-json', () => {
   download(`ritmo-${todayStr()}.json`, JSON.stringify({ run: state.run, days: state.days }, null, 2), 'application/json');
 });
 on('export-csv', () => {
-  const rows = [['datum', 'training', 'oefening', 'variant', 'set', 'kg', 'hoogte handen (cm)', 'band', 'herhalingen/seconden', 'gedaan', 'pijn', 'notitie']];
+  const rows = [['datum', 'training', 'oefening', 'variant', 'set', 'kg', 'hoogte (cm)', 'band', 'herhalingen/seconden', 'gedaan', 'pijn', 'notitie']];
   for (const date of Object.keys(state.days).sort()) {
     const g = state.days[date].gym;
     if (!g || !g.ex) continue;

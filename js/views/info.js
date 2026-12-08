@@ -24,13 +24,14 @@ export function exerciseHistory(exId, beforeDate = '9999-12-31') {
 export const BANDS = [['geen', 'Geen band'], ['geel', 'Geel'], ['oranje', 'Oranje'], ['rood', 'Rood'], ['paars', 'Paars'], ['zwart', 'Zwart'], ['blauw', 'Blauw'], ['groen', 'Groen'], ['grijs', 'Grijs'], ['anders', 'Andere band']];
 export const bandLabel = (id) => (BANDS.find((b) => b[0] === id) || [id, id])[1];
 
-export function setsSummary(sets, measure) {
+export function setsSummary(sets, measure, ex = null) {
+  const where = (ex && ex.heightOf) || 'handen';
   const unit = { sec: ' s', m: ' m', min: ' min' }[measure] || '';
   const hs = [...new Set(sets.map((s) => s.h).filter((h) => h != null && h !== ''))];
   const bs = [...new Set(sets.map((s) => s.b).filter(Boolean))];
   const kgs = [...new Set(sets.map((s) => s.kg).filter((k) => k != null && k !== '' && Number(k) > 0))];
   const reps = sets.map((s) => (s.r != null ? s.r : '?')).join(', ');
-  if (hs.length === 1) return `handen op ${hs[0]} cm × ${reps}${unit}`;
+  if (hs.length === 1) return `${where} op ${hs[0]} cm × ${reps}${unit}`;
   if (hs.length > 1) return sets.map((s) => `${s.h != null ? `${s.h} cm × ` : ''}${s.r ?? '?'}${unit}`).join(', ');
   if (bs.length === 1) return `${bandLabel(bs[0]).toLowerCase()} × ${reps}${unit}`;
   if (bs.length > 1) return sets.map((s) => `${s.b ? `${bandLabel(s.b).toLowerCase()} × ` : ''}${s.r ?? '?'}${unit}`).join(', ');
@@ -74,7 +75,7 @@ function openExercise(id) {
         <h3>Hoe</h3><p>${esc(ex.how)}</p>
         <h3>Waarom</h3><p>${esc(ex.why)}</p>
         ${ex.adjust ? `<h3>Aanpassen</h3><p>${esc(ex.adjust)}</p>` : ''}
-        ${hist.length ? `<h3>Jouw logboek</h3>${chart}<ul class="hist">${hist.slice(0, 6).map((h) => `<li><span>${esc(shortDate(h.date))}</span> ${esc(vLabel(h) + setsSummary(h.sets, ex.measure))}${h.pain ? ` <span class="pain-dot p-${h.pain}" title="Tijdens: ${{ g: 'groen', o: 'oranje', r: 'rood' }[h.pain]}" aria-label="Tijdens: ${{ g: 'groen', o: 'oranje', r: 'rood' }[h.pain]}"></span>` : ''}${h.after ? ` <span class="after-tag p-${h.after}">ochtend erna ${{ g: 'normaal', o: 'iets meer', r: 'erger' }[h.after]}</span>` : ''}${h.note ? `<em>${esc(h.note)}</em>` : ''}</li>`).join('')}</ul>` : ''}
+        ${hist.length ? `<h3>Jouw logboek</h3>${chart}<ul class="hist">${hist.slice(0, 6).map((h) => `<li><span>${esc(shortDate(h.date))}</span> ${esc(vLabel(h) + setsSummary(h.sets, ex.measure, ex))}${h.pain ? ` <span class="pain-dot p-${h.pain}" title="Tijdens: ${{ g: 'groen', o: 'oranje', r: 'rood' }[h.pain]}" aria-label="Tijdens: ${{ g: 'groen', o: 'oranje', r: 'rood' }[h.pain]}"></span>` : ''}${h.after ? ` <span class="after-tag p-${h.after}">ochtend erna ${{ g: 'normaal', o: 'iets meer', r: 'erger' }[h.after]}</span>` : ''}${h.note ? `<em>${esc(h.note)}</em>` : ''}</li>`).join('')}</ul>` : ''}
       </div>`;
     },
   });

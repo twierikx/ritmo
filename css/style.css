@@ -157,7 +157,8 @@ button { cursor: pointer; }
 .seg button.is-on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 @media (prefers-color-scheme: dark) { .seg button.is-on { background: var(--surface-3); } }
 .seg-lg { display: flex; }
-.seg-lg button { flex: 1; min-height: 44px; }
+.seg-lg button { flex: 1; min-height: 44px; justify-content: center; }
+@media (max-width: 520px) { .seg-lg .seg-long { display: none; } .seg-lg button { padding: 0 8px; } }
 .switch { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: 0 2px; border: 0; background: none; font-weight: 600; }
 .switch .knob { width: 46px; height: 28px; border-radius: 999px; background: var(--surface-3); position: relative; transition: background .2s; }
 .switch .knob::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .2s; }
@@ -418,7 +419,7 @@ p.banner.b-light .banner-title { font-size: .92rem; margin-right: 6px; }
 .set .select.band { width: 112px; min-height: 46px; padding: 8px 6px 8px 10px; font-size: .95rem; font-weight: 600; }
 .set.is-ok .select.band { background: var(--surface-2); border-color: transparent; }
 .ex-variant { margin: 10px 0 0 42px; }
-.seg-s button { min-height: 34px; padding: 0 12px; font-size: .84rem; }
+.seg-s button { min-height: 34px; padding: 0 12px; font-size: .84rem; white-space: nowrap; }
 @media (max-width: 380px) {
   .set .input.num { width: 56px; }
   .set .select.band { width: 100px; }
