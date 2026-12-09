@@ -244,7 +244,7 @@ const EX = {
     mob: true, name: 'Heupbuigers rekken', es: 'estiramiento de flexores de cadera', measure: 'sec', load: false, rest: 15,
     variants: [{ id: 'half', label: 'Half-knielend', field: null }, { id: 'couch', label: 'Couch stretch', field: null }],
     upText: 'Bovenkant gehaald: zak iets dieper of kies de couch stretch',
-    how: 'Eén knie op een kussen, andere voet voor je. Kantel eerst je bekken naar achteren: staart onder je, bil van je knielende been aan. Schuif pas dan een klein stukje naar voren. Arm aan dezelfde kant omhoog en iets opzij. Couch stretch: je knielende voet omhoog tegen een bank of de muur, met hetzelfde bekken.',
+    how: 'Eén knie op een kussen, andere voet voor je. Kantel eerst je bekken naar achteren: staart onder je, bil van je knielende been aan. Schuif pas dan een klein stukje naar voren. Arm aan dezelfde kant omhoog en iets opzij. Druk 5 tellen je knie in het kussen alsof je hem naar je voorste voet trekt, laat los, adem uit en schuif iets verder. Couch stretch: je knielende voet omhoog tegen een bank of de muur, met hetzelfde bekken.',
     why: 'Met je bekken naar achteren gekanteld rek je je heupbuigers beter dan in een gewone uitvalspas, en je onderrug trekt niet hol. Dit is de achterste helft van je spagaat. Bij rugpijn met stijve heupbuigers verbeterde 8 weken rekken het bereik, de pijn en het dagelijks functioneren.',
     adjust: '2 × 60 s zonder dat je rug hol trekt? Kies de couch stretch of zet je voet hoger. Voel je het in je onderrug? Meer bekken kantelen, minder ver naar voren.',
   },
@@ -266,8 +266,8 @@ const EX = {
     mob: true, name: 'Figure 4 of duif', es: 'estiramiento de glúteo (paloma)', measure: 'sec', load: false, rest: 15,
     variants: [{ id: 'fig4', label: 'Figure 4', field: null }, { id: 'pigeon', label: 'Duif', field: null }],
     upText: 'Bovenkant gehaald: iets dieper, of kies de duif',
-    how: 'Figure 4: op je rug, enkel op je andere knie, en trek dat been rustig naar je toe. Duif: voorste been gebogen voor je op de grond, achterste been lang naar achteren, heupen recht. Adem lang uit en zak alleen zo ver als ontspannen lukt.',
-    why: 'Rekt de achterkant van je heup. Bij mensen met rugpijn zit de heup vaak stijver, vooral in het draaien. Voelt deze rek intenser dan normaal, dan is je rug vaak ook gevoeliger: forceer dan niets en houd het rustig.',
+    how: 'Figure 4: op je rug, enkel op je andere knie, en trek dat been rustig naar je toe. Duif: voorste been gebogen voor je op de grond, achterste been lang naar achteren, heupen recht. Begin met 6 heupcirkels naar binnen en 6 naar buiten op handen en knieën. Dan in de rek: duw 5 tellen zacht met je knie tegen je hand of de grond, laat los, adem lang uit en zak iets verder. Alleen zo ver als ontspannen lukt.',
+    why: 'Rekt de achterkant van je heup. Bij mensen met rugpijn zit de heup vaak stijver, vooral in het draaien. Voelt deze rek intenser dan normaal, dan is je rug vaak ook gevoeliger: forceer dan niets en houd het rustig. Eerst actief bewegen en dan aanspannen en loslaten maakt de heup vaak rustiger dan alleen hangen in de rek.',
     adjust: 'Gaat de figure 4 makkelijk? Kies de duif. Prikt het in je bil of trekt het naar je been? Minder ver en langer uitademen.',
   },
   latStretch: {
@@ -380,7 +380,7 @@ const SESSIONS = {
       { ex: 'stepup', sets: 3, reps: [8, 8], side: 'per been' },
       { ex: 'abdCable', sets: 2, reps: [10, 12], side: 'per kant', note: 'Rechts 1 set extra. Houd de enkelband om voor de volgende oefening' },
       { ex: 'kickback', sets: 2, reps: [12, 12], side: 'per been', note: 'Met dezelfde enkelband als de heupabductie' },
-      { ex: 'latpull', sets: 3, reps: [6, 10], note: 'Ga je dinsdag naar training C? Kies dan de lat pulldown' },
+      { ex: 'latpull', sets: 3, reps: [6, 10], note: 'Doe je deze week training C? Kies dan de lat pulldown' },
       { ex: 'suitcase', sets: 2, reps: [30, 45], side: 'per kant', note: 'Zware kettlebell, marcheren op de plek mag' },
       { ex: 'chop', sets: 2, reps: [8, 8], side: 'per kant', note: 'Licht. Alleen van hoog naar laag is genoeg', opt: true },
     ],
@@ -389,7 +389,7 @@ const SESSIONS = {
       { ex: 'lowerback', sets: 2, setsText: '1–2', reps: [8, 12], note: 'Tot bijna falen' },
       { ex: 'stepup', sets: 3, reps: [8, 8], side: 'per been', note: 'Zwaardere dumbbells' },
       { ex: 'abdCable', sets: 2, reps: [8, 10], side: 'per kant' },
-      { ex: 'latpull', sets: 3, reps: [6, 10], variant: 'lat', note: 'Om en om met de overhead press. Ga je dinsdag naar training C? Kies dan de lat pulldown' },
+      { ex: 'latpull', sets: 3, reps: [6, 10], variant: 'lat', note: 'Om en om met de overhead press. Doe je deze week training C? Kies dan de lat pulldown' },
       { ex: 'ohpK', sets: 3, reps: [8, 8] },
       { ex: 'suitcase', sets: 2, reps: [30, 45], side: 'per kant', note: 'Zwaarder' },
       { ex: 'chop', sets: 2, reps: [8, 8], side: 'per kant', note: 'Zwaarder dan in fase 1', opt: true },
@@ -408,8 +408,8 @@ const SESSIONS = {
   },
   C: {
     title: 'Sportschool C', sub: 'Calisthenics en mobiliteit', warmup: 'C',
-    effort: 'Stop elke set 1 tot 2 herhalingen voor je niet meer kunt. Rek rustig, zonder te forceren.',
-    // Optioneel op dinsdag, ongeveer 60 minuten. De oefeningen staan in paren: om en om doen, met de rust ertussen.
+    effort: 'Stop elke set 1 tot 2 herhalingen voor je niet meer kunt. Adem uit tijdens het zware stuk en houd je adem niet vast. Rek met lange uitademingen, zonder te forceren.',
+    // Optioneel, op een dag naar keuze, ongeveer 60 minuten. De oefeningen staan in paren: om en om doen, met de rust ertussen.
     // Eerst de skills met gestrekte armen, dan trekken en duwen, dan compressie, en tot slot een kwartier rekken.
     1: [
       { ex: 'plancheLean', sets: 3, reps: [10, 20], note: 'Om en om met de scapula pull-ups. Op de parallettes als je polsen klagen' },
@@ -418,12 +418,11 @@ const SESSIONS = {
       { ex: 'pushup', sets: 3, reps: [6, 10], note: 'Borst tot de bank, 3 tellen zakken. Liever hoger en helemaal dan lager en half' },
       { ex: 't2b', sets: 3, reps: [5, 8], variant: 'l90', note: 'Om en om met de pike push-ups. Geen zwaai' },
       { ex: 'pikePush', sets: 3, reps: [5, 8], note: 'Voeten op de vloer, zo dicht bij je handen als lukt' },
-      { ex: 'lsit', sets: 3, reps: [10, 20], variant: 'tuck', note: 'Om en om met de externe rotatie', opt: true },
-      { ex: 'er90', sets: 2, reps: [12, 15], side: 'per arm', opt: true },
-      { ex: 'hipFlex', sets: 2, reps: [45, 60], side: 'per kant', variant: 'half' },
+      { ex: 'lsit', sets: 3, reps: [10, 20], variant: 'tuck', note: 'Als je tijd over hebt, na de pike push-ups', opt: true },
+      { ex: 'hipFlex', sets: 2, reps: [45, 60], side: 'per kant', variant: 'half', note: '5 tellen aanspannen, loslaten en iets verder' },
       { ex: 'halfSplit', sets: 2, reps: [45, 60], side: 'per kant' },
       { ex: 'pancake', sets: 2, reps: [45, 60] },
-      { ex: 'pigeon', sets: 2, reps: [45, 60], side: 'per kant', variant: 'fig4' },
+      { ex: 'pigeon', sets: 2, reps: [45, 60], side: 'per kant', variant: 'fig4', note: 'Eerst 6 heupcirkels per richting, dan aanspannen en loslaten' },
       { ex: 'latStretch', sets: 2, reps: [30, 45], opt: true },
     ],
     2: [
@@ -433,8 +432,7 @@ const SESSIONS = {
       { ex: 'pushup', sets: 3, reps: [8, 12], note: 'Lager dan in fase 1, borst tot de bank' },
       { ex: 't2b', sets: 3, reps: [5, 8], variant: 'high', note: 'Om en om met de pike push-ups. Geen zwaai' },
       { ex: 'pikePush', sets: 3, reps: [6, 10], note: 'Voeten op een bank of box' },
-      { ex: 'lsit', sets: 3, reps: [10, 20], variant: 'one', note: 'Om en om met de externe rotatie' },
-      { ex: 'er90', sets: 2, reps: [12, 15], side: 'per arm', opt: true },
+      { ex: 'lsit', sets: 3, reps: [10, 20], variant: 'one', note: 'Na de pike push-ups. Sla over als je tijd krap is' },
       { ex: 'hipFlex', sets: 2, reps: [60, 60], side: 'per kant', variant: 'couch' },
       { ex: 'halfSplit', sets: 2, reps: [60, 60], side: 'per kant', note: '5 tellen aanspannen, loslaten en dieper' },
       { ex: 'pancake', sets: 2, reps: [60, 60], note: '5 tellen aanspannen, loslaten en dieper' },
@@ -448,8 +446,7 @@ const SESSIONS = {
       { ex: 'pushup', sets: 3, reps: [5, 10], note: 'Richting de vloer' },
       { ex: 't2b', sets: 4, reps: [3, 6], variant: 'bent', note: 'Om en om met de pike push-ups. Probeer aan het eind 1 strikte' },
       { ex: 'pikePush', sets: 3, reps: [5, 8], note: 'Voeten hoger dan in fase 2' },
-      { ex: 'lsit', sets: 3, reps: [10, 20], variant: 'l', note: 'Om en om met de externe rotatie' },
-      { ex: 'er90', sets: 2, reps: [10, 12], side: 'per arm', opt: true },
+      { ex: 'lsit', sets: 3, reps: [10, 20], variant: 'l', note: 'Na de pike push-ups. Sla over als je tijd krap is' },
       { ex: 'hipFlex', sets: 2, reps: [60, 60], side: 'per kant', variant: 'couch' },
       { ex: 'halfSplit', sets: 2, reps: [60, 60], side: 'per kant', note: '5 tellen aanspannen, loslaten en dieper' },
       { ex: 'pancake', sets: 2, reps: [60, 60], note: '5 tellen aanspannen, loslaten en dieper' },
@@ -468,7 +465,7 @@ const FLARE_SESSION = [
 
 const GYM_WARMUP = [
   { id: 'w1', name: '90/90-ademhaling', target: '2 rondes van 5, voeten tegen de muur' },
-  { id: 'w2', name: 'Kat-koe', target: '8 rustige herhalingen' },
+  { id: 'w2', name: 'Wervelkolomreeks op een stoel', target: '2 minuten: 5 × bol en hol met je adem, 3 × opzij buigen en 3 × draaien per kant, 2 cirkels per richting' },
   { id: 'w3', name: '90/90-heupwissels zittend', target: '5 per kant' },
   { id: 'w4', name: 'Bird dog', target: '5 per kant, 5 tellen vasthouden' },
   { id: 'w5', name: 'Heupabductie in zijlig', target: '10 per kant, rechts eerst' },
@@ -476,11 +473,11 @@ const GYM_WARMUP = [
 ];
 const C_WARMUP = [
   { id: 'c1', name: 'Polsen voorbereiden', target: '2 minuten: cirkels, dan op handen en knieën heen en weer wiegen, vingers naar voren en naar je knieën' },
-  { id: 'c2', name: 'Kat-koe', target: '8 rustige herhalingen' },
+  { id: 'c2', name: 'Wervelkolomreeks op een stoel', target: '2 minuten: 5 × bol en hol met je adem, 3 × opzij buigen en 3 × draaien per kant, 2 cirkels per richting' },
   { id: 'c3', name: '90/90-heupwissels', target: '5 per kant, zonder handen als het lukt' },
   { id: 'c4', name: 'Scapula push-ups', target: '10 keer: schouderbladen naar elkaar, dan je bovenrug bol duwen' },
   { id: 'c5', name: 'Hangen', target: '2 × 15 s: eerst ontspannen, dan schouders laag en actief' },
-  { id: 'c6', name: 'Band pull-aparts', target: '15 keer, armen gestrekt' },
+  { id: 'c6', name: 'Externe rotatie met band op 90 graden', target: '2 × 12 per arm, elleboog op schouderhoogte. Altijd doen, vóór het duwen en hangen' },
 ];
 const WARMUPS = { C: C_WARMUP };
 
@@ -585,13 +582,15 @@ function homeItems(phase, week = 1) {
       cue: 'Roller dwars onder je schouderbladen, handen achter je hoofd. Strek over de roller, je onderrug blijft rustig.' },
     { id: 'openbook', name: 'Open book half-knielend', target: '8 per kant, rustig', info: 'openbook',
       cue: 'Eén knie op de grond, handen achter je hoofd. Knijp de bil van je knielende been aan en draai je borst open naar je voorste been.' },
+    { id: 'zijboog', name: 'Zijwaartse boog knielend', target: '2 × 5 per kant, rustig', info: 'zijboog',
+      cue: 'Op één knie, andere been gestrekt opzij. Arm over je hoofd en buig zijwaarts over je gestrekte been, terwijl je uitademt. Bekken blijft recht.' },
     { id: 'rotatie', name: 'Externe rotatie in zijlig', target: '2 × 12–15 per kant, 1–2 kg', info: 'rotatie',
       cue: 'Opgerolde handdoek tussen je elleboog en je zij. Draai je onderarm omhoog, schouder laag.' },
     { id: 'borst', name: 'Borstspier rekken in een deuropening', target: '2 × 30 s per kant', info: 'borst',
       timer: { segments: sideSegments({ rounds: 4, sec: 30 }) },
       cue: 'Onderarm tegen de deurpost, elleboog op schouderhoogte. Draai je borst weg tot je rek voelt onder je sleutelbeen.' },
-    { id: 'tenen', name: 'Tenen spreiden', target: '2 × 10, telkens 5 s vasthouden, staand', info: 'tenen',
-      timer: { segments: holdSegments({ sets: 2, reps: 10 }) },
+    { id: 'tenen', name: 'Tenen spreiden', target: '1 × 10, telkens 5 s vasthouden, staand', info: 'tenen',
+      timer: { segments: holdSegments({ sets: 1, reps: 10 }) },
       cue: 'Op blote voeten. Til je tenen op, zet je kleine teen naar buiten neer en je grote teen naar binnen.' },
     { id: 'kortevoet', name: 'Korte voet', target: foot.target, info: 'kortevoet', timer: { segments: foot.segments }, cue: foot.cue },
     { id: 'eenbeen', name: 'Op één been staan', target: `2 × 30 s per been, ${balance}`, info: 'eenbeen',
@@ -841,13 +840,9 @@ function buildDay(ctx) {
       tasks.push(standTask(st.blocks, false));
       break;
     }
-    case 2: {
-      // Zouk op dinsdag is gestopt: in de plaats komt een optionele training voor calisthenics en mobiliteit.
-      const s = session('C', week, { light });
-      tasks.push({ id: 'gymC', kind: 'gym', session: 'C', title: 'Sportschool C', sub: `${s.sub}, 60 min`, required: false, icon: ICON.gym, info: 'gymC', light });
+    case 2:
       tasks.push(standTask(st.blocks, false));
       break;
-    }
     case 3:
       tasks.push({ id: 'dance', kind: 'list', items: DANCE_ITEMS, allowNA: true, title: 'Danstraining',
         sub: '2 tot 3 uur, met warming-up en staantips', required: true, icon: ICON.dance, info: 'dance' });
@@ -931,7 +926,7 @@ Laat minstens 48 uur tussen training A en B.` },
 - Fase 3: bij de hoofdoefeningen 1 tot 2. Snelle oefeningen doe je fris en licht.
 
 **Opbouwen:** haal je de bovenkant van de herhalingen, met 2 in de tank en groen of oranje? Neem de volgende keer 2,5 tot 5% meer.` },
-  gymC: { title: 'Sportschool C', md: `Calisthenics en mobiliteit, op dinsdag en optioneel. Ongeveer 60 minuten: 8 minuten warming-up, een half uur kracht en een kwartier rekken.
+  gymC: { title: 'Sportschool C', md: `Calisthenics en mobiliteit, optioneel en op een dag naar keuze: je vindt hem bij Sportschool. Liefst niet de dag na B en niet vlak voor het dansen. Ongeveer 60 minuten: 8 minuten warming-up, een half uur kracht en een kwartier rekken.
 
 **Zo werkt het**
 - De oefeningen staan in paren: doe ze om en om, met de rust ertussen. Zo past alles in een uur.
@@ -959,7 +954,13 @@ Laat minstens 48 uur tussen training A en B.` },
 
 **Je schouders:** externe rotatie beschermt je rotator cuff bij hangen en steunen. Zwakke externe rotatie is de duidelijkste aan te passen risicofactor voor schouderblessures ([handbal-review 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9717475)). Front levers laat je liggen tot je pull-ups en je externe rotatie sterker zijn.
 
-**Ga je dinsdag?** Kies dan maandag bij B de lat pulldown. De pull-ups oefen je dinsdag fris, en zo trek je niet 2 dagen achter elkaar tot je max.` },
+**Doe je C deze week?** Kies dan bij B de lat pulldown. De pull-ups oefen je bij C fris, en zo trek je niet 2 keer kort na elkaar tot je max.
+
+**Warming-up:** de wervelkolomreeks op een stoel beweegt je rug in alle richtingen: bol en hol, opzij en draaiend. De externe rotatie met band doe je altijd, vóór het hangen en duwen.
+
+**Rekken:** vasthouden en aanspannen-loslaten (PNF) geven op termijn evenveel extra bereik, en allebei meer dan alleen dynamisch rekken ([Konrad e.a. 2024](https://pubmed.ncbi.nlm.nih.gov/37301370/)). Daarom: eerst actief bewegen, dan in de rek 5 tellen aanspannen, loslaten en iets verder.
+
+**Tijd:** de L-sit is extra. Is je uur vol, sla hem over.` },
   rekThuis: { title: 'Rekblok thuis', md: `Rekken werkt het best met ongeveer 10 minuten per spiergroep per week, verdeeld over meer dagen. Meer dan 4 minuten per keer of 10 per week gaf in een grote analyse geen extra winst ([Sports Med 2025](https://pubmed.ncbi.nlm.nih.gov/39614059/)). Training C geeft je ongeveer 4 minuten per spiergroep, dus met dit blok op 1 of 2 andere dagen haal je je week.
 
 1. **Heupbuigers half-knielend:** eerst je bekken naar achteren kantelen en je bil aanspannen, dan pas iets naar voren. 2 × 45 s per kant.
@@ -970,6 +971,7 @@ Blijf het doen: bereik dat je opbouwt, zakt weer weg als je stopt ([review 2025]
 
 - Zet de timer. Loop na elk blok 2 tot 5 minuten rond en ga daarna zitten.
 - Zet ongeveer 1 minuut op elke 4 een voet op een laag krukje en wissel. Verplaats je gewicht, knieën zacht, lang uitademen.
+- Elke 20 tot 30 minuten 1 minuut losdraaien: gewicht van voet naar voet, en kleine achtjes met je bekken.
 - Pijn 3 van 10 voordat het blok om is? Ga zitten of loop even. Tik dan **Gestopt** aan: zo telt het blok gewoon mee.
 - Op woensdag doe je 1 blok minder, want je staat 's avonds al bij het dansen.
 - Ga pas naar de volgende stap als je ochtenden rustig waren en de blokken groen of oranje bleven. Lukt dat niet, blijf dan 2 weken op dezelfde stap.` },
@@ -1000,7 +1002,7 @@ Bleef stap 1 twee keer oranje of rood? Doe dezelfde intervallen dan op de crosst
   home: { title: 'Thuisroutine', md: `Ongeveer 20 minuten voor wat in de sportschool niet aan bod komt: je voeten, je bovenrug en je schouders.
 
 - **Voeten:** korte voet, tenen spreiden en op één been staan. Ze trainen de kleine spieren die je voetboog dragen, zodat je enkel minder naar binnen zakt.
-- **Bovenrug:** strekken over een foamroller en de draai half-knielend, zodat buigen en draaien meer uit je bovenrug komen dan uit je onderrug.
+- **Bovenrug en zijkant:** strekken over een foamroller, de draai half-knielend en de zijwaartse boog, zodat buigen en draaien meer uit je bovenrug komen dan uit je onderrug.
 - **Schouders:** externe rotatie en rekken in een deuropening, tegen schouders die van bureauwerk naar binnen draaien.
 
 Je heupen, je zijkant en je rugstrekkers train je al in training A en B, en vlak voor het dansen. Reken vooral op winst voor je dansen en je houding. Of het je rugpijn vermindert, is minder zeker. Meer uitleg staat bij Theorie.
@@ -1092,6 +1094,11 @@ Dit is het pijnmonitoringmodel uit je plan (Thomeé 1997).` },
 **Geen foamroller?** Plak twee tennisballen met tape aan elkaar en leg ze links en rechts van je wervelkolom. Een stevig opgerolde handdoek kan ook.
 
 **In het Spaans:** *extensión torácica con foam roller*` },
+  zijboog: { title: 'Zijwaartse boog knielend', md: `**Hoe:** zet één knie op de grond (op een kussen) en strek je andere been opzij, voet plat. Leg je hand aan de kant van je knie naast je op de grond of op een blok. Breng je andere arm over je hoofd en buig zijwaarts over je gestrekte been, terwijl je lang uitademt. Adem in en kom rustig terug. 2 × 5 per kant.
+
+**Waarom:** je rug buigt in A en B vooral naar voren en draait een beetje. Opzij buigen komt bijna niet aan bod, terwijl dansen het wel vraagt. Zo komt de beweging meer uit je bovenrug en ribben dan uit je onderrug.
+
+**Let op:** bekken recht, niet naar voren of achteren kantelen. Het voelt als een lange rek in je zij, niet als druk in je onderrug. Zeurt je onderrug? Buig minder ver.` },
   openbook: { title: 'Open book half-knielend', md: `**Hoe:** zet één knie op de grond (op een kussen of opgevouwen handdoek) en je andere voet voor je, beide knieën ongeveer in 90 graden. Knijp de bil van je knielende been aan, zodat je onderrug niet hol gaat. Handen achter je hoofd. Draai je borst en ellebogen open naar de kant van je voorste been, kijk mee en adem uit. Rustig terug: 8 per kant.
 
 **Meer voelen:** houd bij elke herhaling 3 tot 5 ademhalingen vast en ga bij elke uitademing iets verder. Voel je weinig in je bovenrug, dan draait je bekken waarschijnlijk mee: knijp je bil harder aan en houd je heupen recht naar voren.

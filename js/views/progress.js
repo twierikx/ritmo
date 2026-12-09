@@ -73,9 +73,10 @@ function month() {
       for (const t of sc.plan.tasks) {
         if (t.kind !== 'gym') continue;
         const gymDone = DONE_STATES.has(taskStatus(t, d, days, run).s);
-        // Optional sessions (training C) don't count against you: they show up as extra.
-        if (t.required) { totals.gymPlan++; if (gymDone) totals.gym++; } else if (gymDone) totals.gymExtra++;
+        if (t.required) { totals.gymPlan++; if (gymDone) totals.gym++; }
       }
+      // Training C has no fixed day: every finished C counts as extra.
+      if (doc.gym && doc.gym.s === 'C' && doc.gym.done) totals.gymExtra++;
       for (const id of ['walk', 'walk2', 'long']) if (doc.tasks && doc.tasks[id] && doc.tasks[id].min > 0) totals.walk += doc.tasks[id].min;
       totals.walk += (doc.walks || []).reduce((a, b) => a + b, 0);
       const st = doc.tasks && doc.tasks.stand;
