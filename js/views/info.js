@@ -41,7 +41,7 @@ export function setsSummary(sets, measure, ex = null) {
 }
 
 /** The variant an old log (from before there was a choice) belongs to: the one with kilos. */
-export const legacyVariant = (ex) => (ex.variants.find((x) => x.field === 'kg') || ex.variants[0]).id;
+export const legacyVariant = (ex) => ex.legacy || (ex.variants.find((x) => x.field === 'kg') || ex.variants[0]).id;
 
 export function openInfo(key) {
   const program = state.program;

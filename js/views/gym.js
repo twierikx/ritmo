@@ -78,6 +78,7 @@ function variantOf(e, log, hist = []) {
   const def = e.variant || e.variants[0].id;
   const lastV = (hist.find((h) => h.v) || {}).v;
   const idx = (id) => e.variants.findIndex((x) => x.id === id);
+  if (lastV && e.keepLast && idx(lastV) >= 0) return lastV;
   return lastV && idx(lastV) >= idx(def) ? lastV : def;
 }
 /** What a set asks for next to the repetitions: kilos, the height of your hands, or a band. */
