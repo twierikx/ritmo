@@ -58,7 +58,7 @@ const EX = {
   copen2: {
     name: 'Copenhagen-plank', es: 'plancha Copenhague', measure: 'sec', load: false, rest: 45,
     variants: [{ id: 'side', label: 'Zijplank', field: null }, { id: 'knee', label: 'Knie', field: null }, { id: 'ankle', label: 'Enkel', field: null }],
-    keepLast: true, legacy: 'ankle',
+    keepLast: true, legacy: 'knee',
     how: 'Enkel: zoals in fase 1, maar met je bovenste enkel op de bank. Een langere hefboom, dus zwaarder. Knie: je bovenste knie op de bank. Zijplank: op je onderarm en voeten, bovenste been 20 cm omhoog. Kies hierboven welke je deed, dan vergelijkt de app met de vorige keer op dezelfde variant.',
     why: 'Traint je zijkant en je heupspieren, nu zwaarder.',
     adjust: 'Lukt 30 s niet? Ga terug naar je knie op de bank en bouw opnieuw op.',
