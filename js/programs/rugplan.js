@@ -25,6 +25,12 @@ const EX = {
     why: 'Leert de heupscharnier: de beweging waarmee je tilt en vooroverbuigt. Rugstrekkers, billen en hamstrings werken samen.',
     adjust: 'Haal je de bovenkant van de herhalingen, met 2 in de tank en groen of oranje? Neem de volgende keer 2,5 kg meer.',
   },
+  bsrdl: {
+    name: 'B-stance RDL', gear: 'db', es: 'peso muerto rumano en posición B (kickstand)', measure: 'reps', load: true, rest: 75, step: 2,
+    how: 'Een dumbbell in elke hand. Je voorste been draagt het gewicht; zet je achterste voet een halve voet terug, op de bal van je voet, als steuntje. Duw je billen naar achteren met een licht gebogen voorste knie, dumbbells dicht langs je been, tot je je hamstring voelt rekken. Kom omhoog door je heup naar voren te duwen en knijp bovenin je bil aan. Stop voor je rug gaat ronden. Eerst alle herhalingen op één been, dan wisselen.',
+    why: 'Dezelfde heupscharnier als de Roemeense deadlift, maar met ongeveer de helft van het gewicht. Je rug wordt minder belast, je grip is geen beperking, en je voelt je bil en hamstring van het voorste been duidelijker.',
+    adjust: 'Gewicht per dumbbell. Haal je de bovenkant van de herhalingen op beide benen, met 2 in de tank en groen of oranje? Neem de volgende keer een stap zwaarder. Voel je het vooral in je onderrug? Zak minder diep.',
+  },
   trapbar: {
     name: 'Trap bar deadlift', es: 'peso muerto con barra hexagonal', measure: 'reps', load: true, rest: 150, step: 2.5,
     how: 'Sta in het midden van de stang en pak de handvatten. Borst omhoog en duw de vloer weg. Rustig neerzetten, rug lang.',
@@ -345,7 +351,7 @@ const SESSIONS = {
   A: {
     title: 'Sportschool A', sub: 'Rugstrekkers en heupscharnier',
     1: [
-      { ex: 'rdl', sets: 3, reps: [8, 10], note: 'Straps mee. Knijp bovenin je billen aan' },
+      { ex: 'bsrdl', sets: 3, reps: [8, 10], side: 'per been', note: 'Voorste been doet het werk. Knijp bovenin je bil aan' },
       { ex: 'backext', sets: 3, reps: [10, 12], kg: '10–12,5 kg', note: 'Bovenin 2 tellen vasthouden' },
       { ex: 'bss', sets: 3, reps: [10, 12], side: 'per been' },
       { ex: 'copen2', sets: 3, reps: [30, 45], side: 'per kant', note: 'Te zwaar? Terug naar de knie-variant of een zijplank' },
