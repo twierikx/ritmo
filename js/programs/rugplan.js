@@ -3,6 +3,8 @@
 import { worstPain } from '../engine.js';
 
 const LIGHT_WEEKS = [4, 8, 12];
+// Weeks (by their Monday) where she chose to train normally instead of light, e.g. before a holiday.
+const SKIP_LIGHT = ['2026-12-14'];
 const TEST_MOMENT = { 4: 't1', 8: 't2', 12: 'end' };
 
 const PHASES = [
@@ -140,7 +142,7 @@ const EX = {
     name: 'Step-up op kniehoogte', gear: 'db', es: 'subida al cajón', measure: 'reps', load: true, rest: 75, step: 2,
     how: 'Hele voet op de box. Duw jezelf omhoog via je hiel, zonder af te zetten met je achterste been. Rustig weer omlaag.',
     why: 'Hikevoorbereiding: bergop lopen met controle.',
-    adjust: 'Bovenkant gehaald? Zwaardere dumbbells.',
+    adjust: 'Haal je 10 per been in alle sets, met 2 in de tank? Neem de volgende keer zwaardere dumbbells en begin weer bij 8.',
   },
   stepupPack: {
     name: 'Step-up met rugzak', es: 'subida al cajón con mochila', measure: 'reps', load: true, rest: 75, step: 1,
@@ -385,7 +387,7 @@ const SESSIONS = {
     // Kort genoeg voor een uur: wat er onderaan staat en als optie is gemarkeerd, laat je liggen als de tijd op is.
     1: [
       { ex: 'hipthrust', sets: 3, reps: [8, 12] },
-      { ex: 'stepup', sets: 3, reps: [8, 8], side: 'per been' },
+      { ex: 'stepup', sets: 3, reps: [8, 10], side: 'per been' },
       { ex: 'abdCable', sets: 2, reps: [10, 12], side: 'per kant', note: 'Rechts 1 set extra. Houd de enkelband om voor de volgende oefening' },
       { ex: 'kickback', sets: 2, reps: [12, 12], side: 'per been', note: 'Met dezelfde enkelband als de heupabductie' },
       { ex: 'latpull', sets: 3, reps: [6, 10], note: 'Doe je deze week training C? Kies dan de lat pulldown' },
@@ -395,7 +397,7 @@ const SESSIONS = {
     2: [
       { ex: 'hipthrust', sets: 4, reps: [6, 8] },
       { ex: 'lowerback', sets: 2, setsText: '1–2', reps: [8, 12], note: 'Tot bijna falen' },
-      { ex: 'stepup', sets: 3, reps: [8, 8], side: 'per been', note: 'Zwaardere dumbbells' },
+      { ex: 'stepup', sets: 3, reps: [8, 10], side: 'per been', note: 'Zwaardere dumbbells' },
       { ex: 'abdCable', sets: 2, reps: [8, 10], side: 'per kant' },
       { ex: 'latpull', sets: 3, reps: [6, 10], variant: 'lat', note: 'Om en om met de overhead press. Doe je deze week training C? Kies dan de lat pulldown' },
       { ex: 'ohpK', sets: 3, reps: [8, 8] },
@@ -783,7 +785,7 @@ function buildDay(ctx) {
   const realWeek = info.week;
   const week = flare && flare.recovery ? Math.max(1, realWeek - 1) : realWeek;
   const phase = phaseOf(week);
-  const light = LIGHT_WEEKS.includes(realWeek);
+  const light = LIGHT_WEEKS.includes(realWeek) && !SKIP_LIGHT.includes(api.mondayOf(date));
   const moment = TEST_MOMENT[realWeek];
 
   if (flare && flare.day) {
@@ -806,6 +808,8 @@ function buildDay(ctx) {
   }
   if (light && dow === 1) {
     banners.push({ kind: 'light', title: moment ? 'Lichte week en testweek' : 'Lichte week', text: 'In de sportschool 1 set minder en ongeveer 10% minder gewicht. Vrijdag test je in de sportschool, zaterdag thuis.' });
+  } else if (moment && dow === 1) {
+    banners.push({ kind: 'light', title: 'Testweek', text: 'Je traint deze week gewoon door. Vrijdag test je in de sportschool, zaterdag thuis.' });
   }
   if ((realWeek === 5 || realWeek === 9) && dow === 1 && !flare) {
     banners.push({ kind: 'phase', title: `Fase ${phase.id}: ${phase.name.toLowerCase()}`, text: `${phase.focus}. ${phase.effort}` });
