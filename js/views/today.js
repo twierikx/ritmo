@@ -324,12 +324,14 @@ function dayFoot(date, p) {
         ${Array.from({ length: 11 }, (_, i) => `<button class="scale-btn z-${zone(i)} ${pain === i ? 'is-on' : ''}" data-action="day-pain" data-v="${i}" aria-pressed="${pain === i}">${i}</button>`).join('')}
       </div>
     </div>
+    ${(doc.yoga || []).map((x, i) => `<p class="note">${icon('yoga', 'icon-xs')} ${x.t === 'yin' ? 'Yin yoga' : 'Yoga'}: ${fmtNum(x.min)} min${x.note ? `. ${esc(x.note)}` : ''} <button class="btn btn-s btn-quiet" data-action="yoga-del" data-i="${i}" aria-label="Yoga verwijderen">${icon('x', 'icon-xs')}</button></p>`).join('')}
     ${(doc.socials || []).map((x, i) => `<p class="note">${icon('music', 'icon-xs')} Social: ${fmtNum(x.h)} uur${x.c ? `, rug ${x.c === 'g' ? 'goed' : x.c === 'o' ? 'zeurde' : 'deed pijn'}` : ''}${x.note ? `. ${esc(x.note)}` : ''} <button class="btn btn-s btn-quiet" data-action="social-del" data-i="${i}" aria-label="Social verwijderen">${icon('x', 'icon-xs')}</button></p>`).join('')}
     ${doc.note ? `<p class="note">${icon('note', 'icon-xs')} ${esc(doc.note)}</p>` : ''}
     ${doc.missed ? `<p class="note is-missed">Gemist: ${esc(doc.missed.reason || '')}</p>` : ''}
     <div class="dayactions">
       ${inFlare || !inSchedule ? '' : `<button class="btn btn-s btn-quiet" data-action="flare-start">${icon('flame', 'icon-s')} Opvlamming</button>`}
       ${inSchedule || doc.missed ? `<button class="btn btn-s btn-quiet" data-action="day-missed">${icon('x', 'icon-s')} ${doc.missed ? 'Toch niet gemist' : 'Dag gemist'}</button>` : ''}
+      <button class="btn btn-s btn-quiet" data-action="yoga-add">${icon('yoga', 'icon-s')} Yoga erbij</button>
       <button class="btn btn-s btn-quiet" data-action="social-add">${icon('music', 'icon-s')} Social erbij</button>
       <button class="btn btn-s btn-quiet" data-action="day-note">${icon('note', 'icon-s')} Notitie</button>
     </div>
@@ -532,6 +534,38 @@ on('walk-add-save', () => {
   patchDay(state.date, { walks: [...(doc.walks || []), v] });
   closeSheet();
   toast('Wandeling toegevoegd');
+});
+
+let yogaT = 'yoga';
+on('yoga-add', () => {
+  yogaT = 'yoga';
+  openSheet({
+    title: 'Yoga erbij',
+    render: () => `<p class="lead">Yoga of yin yoga gedaan, minstens 10 minuten? Bij Voortgang zie je dan hoe vaak je het doet, naast hoe je rug zich voelt.</p>
+      <div class="seg" role="group" aria-label="Soort yoga">
+        <button class="is-on" data-action="yoga-t" data-t="yoga">Yoga</button>
+        <button data-action="yoga-t" data-t="yin">Yin yoga</button>
+      </div>
+      <div class="field-row"><label for="yogamin">Duur</label><input id="yogamin" class="input num" type="number" inputmode="numeric" min="10" step="5" value="20"><span class="unit">min</span></div>
+      <textarea id="yoganote" class="textarea" rows="2" placeholder="Notitie (optioneel), bijvoorbeeld welke les of hoe het voelde"></textarea>`,
+    footer: () => '<button class="btn btn-primary btn-block" data-action="yoga-save">Toevoegen</button>',
+  });
+});
+on('yoga-t', (el) => {
+  yogaT = el.dataset.t;
+  el.parentNode.querySelectorAll('button').forEach((b) => b.classList.toggle('is-on', b.dataset.t === yogaT));
+});
+on('yoga-save', () => {
+  const min = Math.max(10, Math.round(parseNum(document.getElementById('yogamin').value) || 20));
+  const note = document.getElementById('yoganote').value.trim() || null;
+  const doc = state.days[state.date] || {};
+  patchDay(state.date, { yoga: [...(doc.yoga || []), { min, t: yogaT, note }] });
+  closeSheet();
+  toast('Yoga toegevoegd');
+});
+on('yoga-del', (el) => {
+  const doc = state.days[state.date] || {};
+  patchDay(state.date, { yoga: (doc.yoga || []).filter((_, i) => i !== Number(el.dataset.i)) });
 });
 
 let socialC = null;

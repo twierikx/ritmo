@@ -89,7 +89,7 @@ export function barChart({ bars, height = 170, unit = '', cls = 'c-accent', valu
   return `<div class="chart ${cls}"><svg viewBox="0 0 ${W} ${height}" role="img" aria-label="Staafgrafiek">
     ${axisY(0, max, ticks, top, bottom, left)}${body}
   </svg>
-  <p class="legend"><span class="sw sw-bar"></span>${esc(valueName)} <span class="sw sw-target"></span>${esc(targetName)}</p>
+  <p class="legend"><span class="sw sw-bar"></span>${esc(valueName)}${bars.some((b) => b.target) ? ` <span class="sw sw-target"></span>${esc(targetName)}` : ''}</p>
   <div class="chart-tip" hidden></div></div>`;
 }
 

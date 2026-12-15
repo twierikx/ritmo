@@ -497,7 +497,7 @@ p.banner.b-light .banner-title { font-size: .92rem; margin-right: 6px; }
 .chart.c-plum { --series: var(--lilac); }
 .legend { display: flex; align-items: center; gap: 6px 10px; margin-top: 6px; font-size: .8rem; color: var(--ink-2); }
 .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; }
-.sw-bar { background: var(--accent); }
+.sw-bar { background: var(--series, var(--accent)); }
 .sw-target { height: 3px; border-radius: 2px; background: var(--ink); width: 14px; vertical-align: 3px; }
 .chart-tip { position: absolute; z-index: 2; min-width: 140px; max-width: 220px; padding: 6px 10px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: .8rem; font-weight: 600; pointer-events: none; }
 .chart-empty { color: var(--ink-3); font-size: .9rem; padding: 18px 0 8px; }

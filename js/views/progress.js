@@ -58,7 +58,7 @@ function month() {
   const start = mondayOf(first);
   const today = todayStr();
   const cells = [];
-  let totals = { req: 0, done: 0, gym: 0, gymPlan: 0, gymExtra: 0, walk: 0, stand: 0, pains: [] };
+  let totals = { req: 0, done: 0, gym: 0, gymPlan: 0, gymExtra: 0, yoga: 0, yogaMin: 0, walk: 0, stand: 0, pains: [] };
   for (let i = 0; i < 42; i++) {
     const d = addDays(start, i);
     if (i >= 35 && d.slice(0, 7) !== ym) break;
@@ -84,6 +84,7 @@ function month() {
       if (st && standTask) {
         (st.blocks || []).forEach((b, k) => { if (b === 'd') totals.stand += standTask.min; if (b === 's') totals.stand += (st.stops && st.stops[k]) || 0; });
       }
+      for (const y of doc.yoga || []) { totals.yoga++; totals.yogaMin += y.min || 0; }
       if (doc.pain != null) totals.pains.push(doc.pain);
     }
     const marks = [
@@ -114,6 +115,7 @@ function month() {
       <div class="stat"><p class="stat-v">${totals.gym}<span class="stat-of"> / ${totals.gymPlan}</span></p><p class="stat-l">keer sportschool${totals.gymExtra ? `, plus ${totals.gymExtra} keer C` : ''}</p></div>
       <div class="stat"><p class="stat-v">${totals.walk ? dur(totals.walk) : '–'}</p><p class="stat-l">gewandeld</p></div>
       <div class="stat"><p class="stat-v">${totals.stand ? dur(totals.stand) : '–'}</p><p class="stat-l">gestaan in blokken</p></div>
+      <div class="stat"><p class="stat-v">${totals.yoga || '–'}</p><p class="stat-l">keer yoga${totals.yogaMin ? `, ${dur(totals.yogaMin)}` : ''}</p></div>
       <div class="stat"><p class="stat-v">${avgPain == null ? '–' : avgPain.toFixed(1).replace('.', ',')}</p><p class="stat-l">gemiddelde pijn (0–10)</p></div>
     </div>
   </section>`;
@@ -148,6 +150,19 @@ function charts() {
     const v = w.dates.map((d) => days[d] && days[d].pain).filter((x) => x != null);
     return { label: `Week ${w.week}`, short: `w${w.week}`, y: v.length ? v.reduce((a, b) => a + b, 0) / v.length : null };
   });
+  // yoga per week, and pain the day after yoga versus other days
+  const yogaBars = weeks.map((w) => ({ label: `Week ${w.week}`, short: `w${w.week}`, value: w.dates.reduce((n, d) => n + ((days[d] && days[d].yoga) || []).reduce((m, y) => m + (y.min || 0), 0), 0) }));
+  const after = []; const other = [];
+  for (const d of Object.keys(days)) {
+    const p = days[d] && days[d].pain;
+    if (p == null) continue;
+    const prev = days[addDays(d, -1)];
+    ((prev && prev.yoga && prev.yoga.length) ? after : other).push(p);
+  }
+  const avg = (a) => (a.reduce((x, y) => x + y, 0) / a.length).toFixed(1).replace('.', ',');
+  const yogaCompare = after.length >= 5 && other.length >= 5
+    ? `<p class="hint">Pijn de dag na yoga: gemiddeld ${avg(after)} (${after.length} dagen). Andere dagen: ${avg(other)} (${other.length} dagen). Het is een samenhang, geen bewijs: ook slaap, dansen en stress tellen mee.</p>`
+    : '<p class="hint">Na 5 dagen met yoga en een ingevulde pijn de dag erna zie je hier of je rug zich de dag na yoga anders voelt.</p>';
   // long walk per week
   const longBars = weeks.map((w) => {
     let done = 0; let target = 0;
@@ -183,6 +198,11 @@ function charts() {
       <div class="card-head"><h2>Kracht</h2></div>
       <div class="chips chips-tight" role="group" aria-label="Kies oefening">${LIFTS.map((l) => `<button class="chip ${l.id === sel.id ? 'is-on' : ''}" data-action="lift-chart" data-id="${l.id}" aria-pressed="${l.id === sel.id}">${l.label}</button>`).join('')}</div>
       ${liftChart}
+    </section>
+    <section class="card">
+      <h2>Yoga per week</h2>
+      ${yogaBars.some((b) => b.value) ? barChart({ bars: yogaBars, unit: ' min', cls: 'c-plum', valueName: 'Minuten yoga' }) : '<p class="chart-empty">Tik onderaan Vandaag op Yoga erbij, dan verschijnen hier je minuten per week.</p>'}
+      ${yogaCompare}
     </section>
     <section class="card">
       <h2>Lange wandeling</h2>
