@@ -69,8 +69,10 @@ export function flareState(run, date) {
   const flares = [...(run.flares || [])].sort((a, b) => (a.start < b.start ? 1 : -1));
   for (const f of flares) {
     const d = diffDays(f.start, date);
-    if (d >= 0 && d <= 2) return { day: d + 1, flare: f };
-    if (d >= 3 && d <= 6) return { recovery: true, rday: d + 1, flare: f };
+    // A flare is 3 flare days and 4 recovery days; a rest day (len 1, rec 0) is just today.
+    const len = f.len || 3; const rec = f.rec == null ? 4 : f.rec;
+    if (d >= 0 && d < len) return { day: d + 1, flare: f, rest: len === 1 && rec === 0 };
+    if (d >= len && d < len + rec) return { recovery: true, rday: d + 1, flare: f };
   }
   return null;
 }

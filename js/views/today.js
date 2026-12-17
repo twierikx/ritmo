@@ -84,7 +84,7 @@ function dayHead(p) {
     const ph = state.program.phaseOf(p.info.week);
     meta = `<span class="phase-pill ${ph.cls}">Fase ${ph.id}: ${esc(ph.name.toLowerCase())}</span>`;
     if (p.light) meta += '<span class="pill">Lichte week</span>';
-    if (p.flare && p.flare.day) meta += `<span class="pill pill-flare">${icon('flame', 'icon-xs')} Opvlamming</span>`;
+    if (p.flare && p.flare.day) meta += `<span class="pill pill-flare">${icon('flame', 'icon-xs')} ${p.flare.rest ? 'Rustige dag' : 'Opvlamming'}</span>`;
   }
   return `<header class="dayhead">
     ${rel || date !== today ? `<div class="dayhead-top">
@@ -99,7 +99,7 @@ function dayHead(p) {
 function banner(b) {
   let action = '';
   if (b.action === 'stand-delay') action = '<button class="btn btn-s btn-quiet" data-action="stand-delay">Nog 2 weken op de vorige stap</button>';
-  if (b.kind === 'flare') action = '<button class="btn btn-s btn-quiet" data-action="flare-undo">Toch geen opvlamming</button>';
+  if (b.kind === 'flare') action = `<button class="btn btn-s btn-quiet" data-action="flare-undo">${b.title === 'Rustige dag' ? 'Toch geen rustige dag' : 'Toch geen opvlamming'}</button>`;
   return `<aside class="banner b-${b.kind}">
     <p class="banner-title">${esc(b.title)}</p>
     <p>${esc(b.text)}</p>
@@ -329,7 +329,7 @@ function dayFoot(date, p) {
     ${doc.note ? `<p class="note">${icon('note', 'icon-xs')} ${esc(doc.note)}</p>` : ''}
     ${doc.missed ? `<p class="note is-missed">Gemist: ${esc(doc.missed.reason || '')}</p>` : ''}
     <div class="dayactions">
-      ${inFlare || !inSchedule ? '' : `<button class="btn btn-s btn-quiet" data-action="flare-start">${icon('flame', 'icon-s')} Opvlamming</button>`}
+      ${inFlare || !inSchedule ? '' : `<button class="btn btn-s btn-quiet" data-action="flare-start">${icon('flame', 'icon-s')} Rustiger aan</button>`}
       ${inSchedule || doc.missed ? `<button class="btn btn-s btn-quiet" data-action="day-missed">${icon('x', 'icon-s')} ${doc.missed ? 'Toch niet gemist' : 'Dag gemist'}</button>` : ''}
       <button class="btn btn-s btn-quiet" data-action="yoga-add">${icon('yoga', 'icon-s')} Yoga erbij</button>
       <button class="btn btn-s btn-quiet" data-action="social-add">${icon('music', 'icon-s')} Social erbij</button>
@@ -637,21 +637,37 @@ on('day-missed-save', (el) => {
   closeSheet();
 });
 
+let flareKind = 'rest';
+const FLARE_TEXT = {
+  rest: 'Meer last dan normaal na een zware dag, zoals lang dansen? Vandaag doe je alleen licht en kort: korte wandelingen en de ademhaling. Je taken van vandaag worden daaraan aangepast, dus je mist niets. Morgen ga je gewoon verder.',
+  flare: 'Duidelijk meer pijn, of een dag rust is niet genoeg? Dat hoort bij herstel met golven, en het betekent geen nieuwe schade. Ritmo zet de komende 3 dagen op het flareplan, en daarna 4 dagen op het niveau van de week ervoor.',
+};
 on('flare-start', () => {
+  flareKind = 'rest';
   openSheet({
-    title: 'Opvlamming',
-    render: () => `<p class="lead">Dat hoort bij herstel met golven, en het betekent geen nieuwe schade. Ritmo zet de komende 3 dagen op het flareplan, en daarna 4 dagen op het niveau van de week ervoor.</p>
+    title: 'Rustiger aan',
+    render: () => `<div class="seg" role="group" aria-label="Hoe lang rustiger">
+        <button class="${flareKind === 'rest' ? 'is-on' : ''}" data-action="flare-kind" data-k="rest">Alleen vandaag</button>
+        <button class="${flareKind === 'flare' ? 'is-on' : ''}" data-action="flare-kind" data-k="flare">Opvlamming</button>
+      </div>
+      <p class="lead" id="flarelead">${FLARE_TEXT[flareKind]}</p>
       <label class="label" for="flarenote">Wat deed je, denk je?</label>
       <textarea id="flarenote" class="textarea" rows="3" placeholder="Bijvoorbeeld: 2 uur padel, of veel stilgestaan"></textarea>`,
-    footer: () => '<button class="btn btn-primary btn-block" data-action="flare-save">Start het flareplan</button>',
+    footer: () => '<button class="btn btn-primary btn-block" data-action="flare-save">Zet het aan</button>',
   });
+});
+on('flare-kind', (el) => {
+  flareKind = el.dataset.k;
+  el.parentNode.querySelectorAll('button').forEach((b) => b.classList.toggle('is-on', b.dataset.k === flareKind));
+  document.getElementById('flarelead').textContent = FLARE_TEXT[flareKind];
 });
 on('flare-save', () => {
   const note = document.getElementById('flarenote').value.trim();
-  const flares = [...(state.run.flares || []).filter((f) => f.start !== state.date), { start: state.date, note }];
+  const entry = flareKind === 'rest' ? { start: state.date, note, len: 1, rec: 0 } : { start: state.date, note };
+  const flares = [...(state.run.flares || []).filter((f) => f.start !== state.date), entry];
   patchRun({ flares });
   closeSheet();
-  toast('Flareplan staat aan. Rustig aan, je komt er wel.');
+  toast(flareKind === 'rest' ? 'Rustige dag staat aan. Morgen weer gewoon verder.' : 'Flareplan staat aan. Rustig aan, je komt er wel.');
 });
 on('flare-undo', () => {
   const p = plan(state.date);

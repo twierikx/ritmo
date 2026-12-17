@@ -789,7 +789,9 @@ function buildDay(ctx) {
   const moment = TEST_MOMENT[realWeek];
 
   if (flare && flare.day) {
-    banners.push({ kind: 'flare', title: `Opvlamming, dag ${flare.day}`, text: 'Blijf bewegen, maar zet de belasting een paar dagen terug. Vermijd lang stilstaan.' });
+    banners.push(flare.rest
+      ? { kind: 'flare', title: 'Rustige dag', text: 'Na een zware dag doe je vandaag alleen licht en kort. Blijf bewegen en vermijd lang stilstaan. Morgen ga je gewoon verder met het schema.' }
+      : { kind: 'flare', title: `Opvlamming, dag ${flare.day}`, text: 'Blijf bewegen, maar zet de belasting een paar dagen terug. Vermijd lang stilstaan.' });
     tasks.push({ id: 'fwalk', kind: 'counter', title: 'Kort en stevig wandelen', sub: '3 tot 4 keer 10 tot 20 min', count: 4, min: 3, required: true, icon: ICON.walk, info: 'flare' });
     tasks.push({ id: 'fbreath', kind: 'counter', title: '90/90-ademhaling', sub: '2 tot 3 keer 5 min', count: 3, min: 2, required: true, icon: ICON.breath, info: 'h1', timer: { sec: 300, label: '90/90-ademhaling' } });
     if (dow === 1 || dow === 5) {
