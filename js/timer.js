@@ -57,7 +57,7 @@ export function itemSegments(tm) {
 export function startTimer(opts) {
   stopTimer(false);
   active = {
-    kind: opts.kind, title: opts.title || 'Timer', segments: opts.segments || [], target: opts.target || null,
+    kind: opts.kind, title: opts.title || 'Timer', segments: opts.segments || [], target: opts.target || null, pastTarget: opts.pastTarget || null,
     doneLabel: opts.done || (opts.kind === 'hold' ? 'Stop' : 'Klaar'), alt: opts.alt || null, onDone: opts.onDone || null, note: opts.note || '',
     startedAt: Date.now(), pausedAt: null, pausedTotal: 0, lastSeg: -1, marks: {}, minimized: opts.kind === 'rest' || !!opts.minimized,
     finished: false,
@@ -98,7 +98,7 @@ function tick() {
     setText(root, '.mini-time', fmt(ms));
     const pct = hi ? Math.min(1, ms / (hi * 1000)) : 0;
     setRing(root, pct);
-    setText(root, '.timer-seg', hi ? (ms >= hi * 1000 ? 'Doel gehaald' : ms >= lo * 1000 ? `Doel: ${lo} tot ${hi} s, je zit erin` : `Doel: ${lo} tot ${hi} s`) : 'Houd vast');
+    setText(root, '.timer-seg', hi ? (ms >= hi * 1000 ? (active.pastTarget || 'Doel gehaald') : ms >= lo * 1000 ? `Doel: ${lo} tot ${hi} s, je zit erin` : `Doel: ${lo} tot ${hi} s`) : 'Houd vast');
     return;
   }
   const cur = segAt(ms);

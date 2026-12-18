@@ -74,7 +74,7 @@ on('test-timer', (el) => {
   const { moment, field } = el.dataset;
   const f = state.program.tests.fields.find((x) => x.id === field);
   startTimer({
-    kind: 'hold', title: f.label, target: field === 'soren' ? [60, 240] : null, done: 'Stop',
+    kind: 'hold', title: f.label, target: field === 'soren' ? [60, 240] : null, pastTarget: field === 'soren' ? '240 s gehaald. Houd vol tot je zakt' : null, done: 'Stop',
     onDone: (res) => {
       patchRun({ tests: { [moment]: { [field]: res.elapsed } } });
       refreshSheet();

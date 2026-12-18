@@ -728,7 +728,7 @@ const TESTS = {
     { id: 'end', label: 'Eindtest', short: 'Eind', week: 12 },
   ],
   fields: [
-    { id: 'soren', part: 'gym', label: 'Rugstrekkers (Biering-Sørensen)', short: 'Rugstrekkers', unit: 's', info: 't-soren', timer: 240 },
+    { id: 'soren', part: 'gym', label: 'Rugstrekkers (Biering-Sørensen)', short: 'Rugstrekkers', unit: 's', info: 't-soren', timer: 600 },
     { id: 'flex', part: 'gym', label: 'Buikspieren (McGill-flexietest)', short: 'Buikspieren', unit: 's', info: 't-flex', timer: 300 },
     { id: 'sideL', part: 'gym', label: 'Zijplank links', unit: 's', info: 't-side', timer: 300 },
     { id: 'sideR', part: 'gym', label: 'Zijplank rechts', unit: 's', info: 't-side', timer: 300 },
@@ -1069,13 +1069,13 @@ Mensen die van lang staan rugpijn kregen, hadden minder pijn tijdens 2 uur staan
 Doof gevoel rond je schaamstreek, problemen met plassen of krachtverlies in een been? Ga dezelfde dag naar een arts.` },
   tests: { title: 'Testen', md: `Je test aan het begin en in week 4, 8 en 12. Zo zie je of je rugstrekkers inlopen op je buikspieren en of je langer kunt staan.
 
-- **Rugstrekkers:** op je buik op de rugstrekbank, heupen op de rand, voeten vast, armen gekruist. Houd je bovenlijf horizontaal tot je zakt. Stop bij 240 s.
+- **Rugstrekkers:** op je buik op de rugstrekbank, heupen op de rand, voeten vast, armen gekruist. Houd je bovenlijf horizontaal tot je zakt. De officiële grens is 240 s; haal je die, houd dan vol en noteer je echte tijd, zodat je vooruitgang zichtbaar blijft.
 - **Buikspieren:** zit met knieën en heupen in 90 graden en je rug in 60 graden tegen een steun, armen gekruist. Laat iemand de steun 10 cm terugschuiven en houd vast tot je houding verandert.
 - **Zijplank:** op je onderarm en voeten, lichaam recht, tot je heup zakt.
 - **Staan:** hoeveel minuten tot je pijn 3 van 10 is, tijdens een gewone taak zoals koken. In week 12 test je of 60 minuten lukt.
 
 Ritmo rekent de verhoudingen uit. Gezonde jonge vrouwen hielden hun rugstrekkers ongeveer 2 keer zo lang vol als hun buikspieren.` },
-  't-soren': { title: 'Rugstrekkertest', md: 'Op je buik op de rugstrekbank, heupen op de rand, voeten vast, armen gekruist voor je borst. Houd je bovenlijf horizontaal tot je zakt. Stop bij 240 seconden.' },
+  't-soren': { title: 'Rugstrekkertest', md: 'Op je buik op de rugstrekbank, heupen op de rand, voeten vast, armen gekruist voor je borst. Houd je bovenlijf horizontaal tot je zakt. De officiële grens is 240 seconden. Haal je die, houd dan vol tot je zakt en noteer je echte tijd: zo zie je ook daarboven nog vooruitgang.' },
   't-flex': { title: 'Buikspiertest', md: 'Zit met knieën en heupen in 90 graden en je rug in 60 graden tegen een steun, armen gekruist. Laat iemand de steun 10 cm terugschuiven en houd vast tot je houding verandert. Geen hulp? Een stevige kussenstapel die je zelf wegschuift werkt ook.' },
   't-side': { title: 'Zijplanktest', md: 'Op je onderarm en voeten, lichaam in een rechte lijn, tot je heup zakt. Links en rechts mogen hooguit 5% verschillen.' },
   't-stand': { title: 'Staantest', md: 'Hoeveel minuten sta je tijdens een gewone taak, zoals koken, voordat je pijn 3 van 10 is? In week 12 kijk je of 60 minuten lukt. Doel: van 20 tot 40 naar 60 minuten of meer.' },
